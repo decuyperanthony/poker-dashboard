@@ -1,10 +1,7 @@
 import { NavLink } from 'react-router-dom';
 
-import homeActive from '@/assets/tabbar/Home-Actif.svg';
-import homeInactive from '@/assets/tabbar/Home-Inactif.svg';
-import readmeActive from '@/assets/tabbar/Readme-Actif.svg';
-import readmeInactive from '@/assets/tabbar/Readme-Inactif.svg';
 import { TAB_LABELS } from '@/constants';
+import { assets } from '@/constants/assets';
 
 type NavItem = {
   to: string;
@@ -17,14 +14,14 @@ const NAV_ITEMS: NavItem[] = [
   {
     to: '/',
     label: TAB_LABELS.home,
-    iconActive: homeActive,
-    iconInactive: homeInactive,
+    iconActive: assets.tabbar.homeActive,
+    iconInactive: assets.tabbar.homeInactive,
   },
   {
     to: '/readme',
     label: TAB_LABELS.readme,
-    iconActive: readmeActive,
-    iconInactive: readmeInactive,
+    iconActive: assets.tabbar.readmeActive,
+    iconInactive: assets.tabbar.readmeInactive,
   },
 ];
 

@@ -1,9 +1,9 @@
-import logo from '@/assets/logo.png';
+import { assets } from '@/constants/assets';
 
 const Header = () => {
   return (
     <header className="flex h-11 shrink-0 items-center justify-center bg-background">
-      <img src={logo} alt="Winamax" className="h-5" />
+      <img src={assets.logo} alt="Winamax" className="h-5" />
     </header>
   );
 };
