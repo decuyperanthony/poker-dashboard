@@ -1,9 +1,5 @@
-const HomePage = () => {
-  return (
-    <div>
-      <h1>Tournois</h1>
-    </div>
-  );
-};
+import { TournamentList } from '../components/TournamentList';
+
+const HomePage = () => <TournamentList />;
 
 export default HomePage;

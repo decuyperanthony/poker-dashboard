@@ -62,6 +62,14 @@ export const LIMIT_LABELS = {
   PLO8: 'Pot-Limit Omaha Hi-Lo',
 } as const satisfies Record<Limit, string>;
 
+// --- Date labels ---
+
+export const DATE_LABELS = {
+  today: 'Auj.',
+  tomorrow: 'Dem.',
+  days: ['Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.'],
+} as const;
+
 // --- Filter defaults ---
 
 export const FILTER = {
