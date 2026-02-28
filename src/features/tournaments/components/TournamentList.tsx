@@ -12,6 +12,7 @@ const TournamentList = () => {
     <div>
       <HeroBanner />
       <table className="w-full table-fixed">
+        <caption className="sr-only">Liste des tournois</caption>
         <ColumnHeaders />
         <tbody>
           {sections.map((section, index) =>

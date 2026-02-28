@@ -32,7 +32,7 @@ const TournamentRow = ({ tournament, referenceDate }: TournamentRowProps) => {
     <tr
       className={cn(
         'border-b border-gray-200 text-xs',
-        highlighted && 'bg-amber-50',
+        highlighted && 'bg-wina-highlight',
       )}
     >
       {/* Column 1: Flag + Date */}
