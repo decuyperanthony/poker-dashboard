@@ -1,3 +1,5 @@
+import { SECTION_LABELS } from '@/constants';
+
 import { useTournamentSections } from '../hooks/use-tournament-sections';
 
 import { ColumnHeaders } from './ColumnHeaders';
@@ -9,10 +11,12 @@ const TournamentList = () => {
   const { sections, referenceDate } = useTournamentSections();
 
   return (
-    <div>
+    <>
       <HeroBanner />
       <table className="w-full table-fixed">
-        <caption className="sr-only">Liste des tournois</caption>
+        <caption className="sr-only">
+          {SECTION_LABELS.tournamentListCaption}
+        </caption>
         <ColumnHeaders />
         <tbody>
           {sections.map((section, index) =>
@@ -28,7 +32,7 @@ const TournamentList = () => {
           )}
         </tbody>
       </table>
-    </div>
+    </>
   );
 };
 

@@ -27,7 +27,6 @@ describe('TournamentList', () => {
 
   it('renders tournament rows', () => {
     render(<TournamentList />);
-    // First tournament in data is "Monster Stack"
     expect(screen.getAllByText('Monster Stack').length).toBeGreaterThan(0);
   });
 });

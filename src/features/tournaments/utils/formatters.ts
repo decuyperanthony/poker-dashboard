@@ -2,11 +2,7 @@ import { DATE_LABELS } from '@/constants';
 
 const MS_PER_DAY = 86_400_000;
 
-const currencyFormatter = new Intl.NumberFormat('fr-FR', {
-  maximumFractionDigits: 0,
-});
-
-const playersFormatter = new Intl.NumberFormat('fr-FR', {
+const numberFormatter = new Intl.NumberFormat('fr-FR', {
   maximumFractionDigits: 0,
 });
 
@@ -30,6 +26,20 @@ const calendarDayDiff = (date: Date, reference: Date): number => {
   return Math.round((dateUTC - refUTC) / MS_PER_DAY);
 };
 
+/**
+ * Formats a tournament date relative to a reference date.
+ * - Same day → "Auj. HH:mm"
+ * - Next day → "Dem. HH:mm"
+ * - 2–6 days → "Jeu. HH:mm" (abbreviated weekday)
+ * - 7+ days → "dd/MM/yyyy"
+ *
+ * @param isoDate - The tournament start date as an ISO 8601 string.
+ * @param referenceDate - The reference date to compute the relative label.
+ *
+ * @example
+ * formatTournamentDate('2023-09-18T14:00:00Z', new Date('2023-09-18')) // "Auj. 14:00"
+ * formatTournamentDate('2023-09-19T09:30:00Z', new Date('2023-09-18')) // "Dem. 09:30"
+ */
 export const formatTournamentDate = (
   isoDate: string,
   referenceDate: Date,
@@ -52,7 +62,7 @@ export const formatTournamentDate = (
 };
 
 export const formatCurrency = (value: number): string =>
-  `${currencyFormatter.format(value)} €`;
+  `${numberFormatter.format(value)} €`;
 
 export const formatPlayers = (value: number): string =>
-  playersFormatter.format(value);
+  numberFormatter.format(value);

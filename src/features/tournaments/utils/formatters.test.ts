@@ -54,7 +54,6 @@ describe('formatCurrency', () => {
   it('formats thousands with space separator', () => {
     expect(formatCurrency(15000)).toMatch(/15.000 €/);
   });
-
 });
 
 describe('formatPlayers', () => {
@@ -65,5 +64,4 @@ describe('formatPlayers', () => {
   it('formats thousands with space separator', () => {
     expect(formatPlayers(1512)).toMatch(/1.512/);
   });
-
 });

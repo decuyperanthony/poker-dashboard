@@ -30,6 +30,7 @@ export const TAB_LABELS = {
 export const SECTION_LABELS = {
   topTournament: 'TOP TOURNOI',
   registered: 'IN',
+  tournamentListCaption: 'Liste des tournois',
 } as const;
 
 // --- Icon labels ---
