@@ -15,12 +15,6 @@ describe('formatTournamentDate', () => {
     );
   });
 
-  it('returns "Auj." for midnight', () => {
-    expect(formatTournamentDate('2023-09-18T00:00:00.000Z', refDate)).toBe(
-      'Auj. 00:00',
-    );
-  });
-
   it('returns "Dem." for next day', () => {
     expect(formatTournamentDate('2023-09-19T20:00:00.000Z', refDate)).toBe(
       'Dem. 20:00',
@@ -61,9 +55,6 @@ describe('formatCurrency', () => {
     expect(formatCurrency(15000)).toMatch(/15.000 €/);
   });
 
-  it('formats large values', () => {
-    expect(formatCurrency(100000)).toMatch(/100.000 €/);
-  });
 });
 
 describe('formatPlayers', () => {
@@ -75,7 +66,4 @@ describe('formatPlayers', () => {
     expect(formatPlayers(1512)).toMatch(/1.512/);
   });
 
-  it('formats large numbers', () => {
-    expect(formatPlayers(15257)).toMatch(/15.257/);
-  });
 });

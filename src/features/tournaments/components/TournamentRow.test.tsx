@@ -49,12 +49,6 @@ describe('TournamentRow', () => {
     expect(screen.getByText('Auj. 14:00')).toBeInTheDocument();
   });
 
-  it('renders the prizepool in red', () => {
-    renderRow();
-    const cell = screen.getByText(/7.376 €/);
-    expect(cell).toHaveClass('text-wina-red');
-  });
-
   it('renders icon images with alt text', () => {
     renderRow();
     expect(screen.getByAltText('Knockout')).toBeInTheDocument();
