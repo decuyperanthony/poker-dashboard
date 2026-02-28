@@ -11,6 +11,13 @@ export const COLUMN_HEADERS = {
   prizepool: 'Dotation',
 } as const;
 
+// --- Routes ---
+
+export const ROUTES = {
+  home: '/',
+  readme: '/readme',
+} as const;
+
 // --- Tab labels ---
 
 export const TAB_LABELS = {
