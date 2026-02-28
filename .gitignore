@@ -25,3 +25,7 @@ dist-ssr
 
 # Agent profiles (internal tooling, not for submission)
 agents/
+
+# Task tracking (internal tooling)
+TASK.md
+SCRATCHPAD.md

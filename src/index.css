@@ -1,1 +1,43 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-background: #0d0d0d;
+  --color-background-alt: #f0f1f5;
+  --color-wina-red: #aa0909;
+  --color-wina-yellow: #ffbf00;
+  --color-wina-green: #33cc7f;
+  --color-wina-green-dark: #145233;
+  --font-archivo: 'Archivo Narrow', sans-serif;
+}
+
+@font-face {
+  font-family: 'Archivo Narrow';
+  src: url('/fonts/ArchivoNarrow-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Archivo Narrow';
+  src: url('/fonts/ArchivoNarrow-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Archivo Narrow';
+  src: url('/fonts/ArchivoNarrow-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Archivo Narrow';
+  src: url('/fonts/ArchivoNarrow-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
