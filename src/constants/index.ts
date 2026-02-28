@@ -30,6 +30,7 @@ export const TAB_LABELS = {
 export const SECTION_LABELS = {
   topTournament: 'TOP TOURNOI',
   registered: 'IN',
+  tournamentListCaption: 'Liste des tournois',
 } as const;
 
 // --- Icon labels ---
@@ -61,6 +62,13 @@ export const LIMIT_LABELS = {
   PLO5: 'Pot-Limit Omaha 5',
   PLO8: 'Pot-Limit Omaha Hi-Lo',
 } as const satisfies Record<Limit, string>;
+
+// --- Date labels ---
+
+export const DATE_LABELS = {
+  today: 'Auj.',
+  tomorrow: 'Dem.',
+} as const;
 
 // --- Filter defaults ---
 
