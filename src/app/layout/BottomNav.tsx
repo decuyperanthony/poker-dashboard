@@ -10,7 +10,7 @@ type NavItem = {
   iconInactive: string;
 };
 
-const NAV_ITEMS: NavItem[] = [
+const NAV_ITEMS = [
   {
     to: ROUTES.home,
     label: TAB_LABELS.home,
@@ -23,7 +23,7 @@ const NAV_ITEMS: NavItem[] = [
     iconActive: assets.tabbar.readmeActive,
     iconInactive: assets.tabbar.readmeInactive,
   },
-];
+] satisfies NavItem[];
 
 const BottomNav = () => {
   return (
