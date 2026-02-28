@@ -1,5 +1,7 @@
+import { AppRouter } from '@/app/router';
+
 const App = () => {
-  return <div>Winamax Poker Pack</div>;
+  return <AppRouter />;
 };
 
 export default App;
