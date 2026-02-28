@@ -1,5 +1,6 @@
 import { SECTION_LABELS } from '@/constants';
 
+import { useRegistration } from '../hooks/use-registration';
 import { useTournamentSections } from '../hooks/use-tournament-sections';
 
 import { ColumnHeaders } from './ColumnHeaders';
@@ -9,6 +10,7 @@ import { TournamentRow } from './TournamentRow';
 
 const TournamentList = () => {
   const { sections, referenceDate } = useTournamentSections();
+  const { registeredIds, toggleRegistration } = useRegistration();
 
   return (
     <>
@@ -27,6 +29,10 @@ const TournamentList = () => {
                 key={section.tournament.tournamentId}
                 tournament={section.tournament}
                 referenceDate={referenceDate}
+                isRegistered={registeredIds.has(
+                  section.tournament.tournamentId,
+                )}
+                onToggleRegistration={toggleRegistration}
               />
             ),
           )}

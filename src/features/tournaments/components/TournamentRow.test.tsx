@@ -1,11 +1,12 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 
 import type { Tournament } from '@/data';
 
 import { TournamentRow } from './TournamentRow';
 
 const refDate = new Date('2023-09-18T00:00:00.000Z');
+const noop = vi.fn();
 
 const makeTournament = (overrides?: Partial<Tournament>): Tournament => ({
   tournamentId: 1,
@@ -21,17 +22,28 @@ const makeTournament = (overrides?: Partial<Tournament>): Tournament => ({
   ...overrides,
 });
 
-const renderRow = (overrides?: Partial<Tournament>) =>
-  render(
+const renderRow = (
+  overrides?: Partial<Tournament> & {
+    isRegistered?: boolean;
+    onToggleRegistration?: (id: number) => void;
+  },
+) => {
+  const { isRegistered, onToggleRegistration, ...tournamentOverrides } =
+    overrides ?? {};
+
+  return render(
     <table>
       <tbody>
         <TournamentRow
-          tournament={makeTournament(overrides)}
+          tournament={makeTournament(tournamentOverrides)}
           referenceDate={refDate}
+          isRegistered={isRegistered ?? false}
+          onToggleRegistration={onToggleRegistration ?? noop}
         />
       </tbody>
     </table>,
   );
+};
 
 describe('TournamentRow', () => {
   it('renders the tournament name', () => {
@@ -58,5 +70,33 @@ describe('TournamentRow', () => {
   it('renders the limit', () => {
     renderRow();
     expect(screen.getByText('NLHE')).toBeInTheDocument();
+  });
+
+  it('shows "IN" badge when registered', () => {
+    renderRow({ isRegistered: true });
+    expect(screen.getByText('IN')).toBeInTheDocument();
+  });
+
+  it('does not show "IN" badge when not registered', () => {
+    renderRow({ isRegistered: false });
+    expect(screen.queryByText('IN')).not.toBeInTheDocument();
+  });
+
+  it('calls onToggleRegistration with tournament ID on click', () => {
+    const handler = vi.fn();
+    renderRow({ tournamentId: 42, onToggleRegistration: handler });
+
+    fireEvent.click(screen.getByRole('row'));
+
+    expect(handler).toHaveBeenCalledWith(42);
+  });
+
+  it('calls onToggleRegistration on Enter key', () => {
+    const handler = vi.fn();
+    renderRow({ tournamentId: 42, onToggleRegistration: handler });
+
+    fireEvent.keyDown(screen.getByRole('row'), { key: 'Enter' });
+
+    expect(handler).toHaveBeenCalledWith(42);
   });
 });
