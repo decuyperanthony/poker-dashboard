@@ -1,7 +1,7 @@
 import type { Tournament } from '@/data';
 
 import { assets } from '@/constants/assets';
-import { FLAG_LABELS, ICON_LABELS } from '@/constants';
+import { FLAG_LABELS, ICON_LABELS, LIMIT_LABELS } from '@/constants';
 import { cn } from '@/lib/cn';
 
 import {
@@ -70,7 +70,9 @@ const TournamentRow = ({ tournament, referenceDate }: TournamentRowProps) => {
 
       {/* Column 3: Limit */}
       <td className="py-1.5 text-center align-middle text-[10px] text-gray-600">
-        {limit}
+        <abbr title={LIMIT_LABELS[limit]} className="no-underline">
+          {limit}
+        </abbr>
       </td>
 
       {/* Column 4: Players */}
