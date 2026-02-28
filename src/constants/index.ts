@@ -68,7 +68,6 @@ export const LIMIT_LABELS = {
 export const DATE_LABELS = {
   today: 'Auj.',
   tomorrow: 'Dem.',
-  days: ['Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.'],
 } as const;
 
 // --- Filter defaults ---

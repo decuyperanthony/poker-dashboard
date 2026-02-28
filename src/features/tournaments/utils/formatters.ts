@@ -6,6 +6,13 @@ const numberFormatter = new Intl.NumberFormat('fr-FR', {
   maximumFractionDigits: 0,
 });
 
+const weekdayFormatter = new Intl.DateTimeFormat('fr-FR', {
+  weekday: 'short',
+  timeZone: 'UTC',
+});
+
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 const padTwo = (n: number) => String(n).padStart(2, '0');
 
 /**
@@ -51,8 +58,7 @@ export const formatTournamentDate = (
   if (diff === 0) return `${DATE_LABELS.today} ${time}`;
   if (diff === 1) return `${DATE_LABELS.tomorrow} ${time}`;
   if (diff >= 2 && diff <= 6) {
-    const dayIndex = date.getUTCDay();
-    return `${DATE_LABELS.days[dayIndex]} ${time}`;
+    return `${capitalize(weekdayFormatter.format(date))} ${time}`;
   }
 
   const dd = padTwo(date.getUTCDate());
