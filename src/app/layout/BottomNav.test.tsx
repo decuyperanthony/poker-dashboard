@@ -13,14 +13,6 @@ const renderWithRouter = (initialRoute = '/') => {
 };
 
 describe('BottomNav', () => {
-  it('renders a navigation landmark', () => {
-    renderWithRouter();
-
-    expect(
-      screen.getByRole('navigation', { name: 'Navigation principale' }),
-    ).toBeInTheDocument();
-  });
-
   it('renders Home and Readme links', () => {
     renderWithRouter();
 

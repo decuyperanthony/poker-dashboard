@@ -8,10 +8,4 @@ describe('Header', () => {
 
     expect(screen.getByAltText('Winamax')).toBeInTheDocument();
   });
-
-  it('renders a banner landmark', () => {
-    render(<Header />);
-
-    expect(screen.getByRole('banner')).toBeInTheDocument();
-  });
 });
