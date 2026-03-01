@@ -12,7 +12,12 @@ const GridCell = ({
   className?: string;
   children: ReactNode;
 }) => (
-  <div className={cn('py-2 text-(length:--font-size-2xs) font-bold text-foreground', className)}>
+  <div
+    className={cn(
+      'py-2 text-(length:--font-size-2xs) font-bold text-foreground',
+      className,
+    )}
+  >
     {children}
   </div>
 );

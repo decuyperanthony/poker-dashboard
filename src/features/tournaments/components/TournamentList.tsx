@@ -11,7 +11,10 @@ const TournamentList = () => {
   const { registeredIds, toggleRegistration } = useRegistration();
 
   return (
-    <section aria-label={SECTION_LABELS.tournamentListCaption} className="space-y-2">
+    <section
+      aria-label={SECTION_LABELS.tournamentListCaption}
+      className="space-y-2"
+    >
       <ColumnHeaders />
       {/* eslint-disable-next-line jsx-a11y/no-redundant-roles -- explicit role needed: Safari removes implicit list role when list-style:none (Tailwind reset) */}
       <ul role="list" className="space-y-2">

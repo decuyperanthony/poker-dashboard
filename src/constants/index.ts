@@ -1,6 +1,9 @@
-import type { Flag, Icon, Limit } from '@/data';
+// All UI strings are co-located here as a lightweight alternative to i18n.
+// A real app would use a proper i18n library (react-intl, next-intl, etc.)
+// but for a single-locale PoC this keeps things simple without the overhead.
+// Migrating to i18n is straightforward: strings are already centralized here.
 
-// --- Column headers (from maquette) ---
+import type { Flag, Icon, Limit } from '@/data';
 
 export const COLUMN_HEADERS = {
   startDate: 'Début',
@@ -11,29 +14,21 @@ export const COLUMN_HEADERS = {
   prizepool: 'Dotation',
 } as const;
 
-// --- Routes ---
-
 export const ROUTES = {
   home: '/',
   readme: '/readme',
 } as const;
-
-// --- Tab labels ---
 
 export const TAB_LABELS = {
   home: 'Home',
   readme: 'Readme',
 } as const;
 
-// --- Section labels ---
-
 export const SECTION_LABELS = {
   topTournament: 'TOP TOURNOI',
   registered: 'IN',
   tournamentListCaption: 'Liste des tournois',
 } as const;
-
-// --- Icon labels ---
 
 export const ICON_LABELS = {
   f: 'Freeroll',
@@ -46,8 +41,6 @@ export const ICON_LABELS = {
   wi: 'Win the Button',
 } as const satisfies Record<Icon, string>;
 
-// --- Flag labels ---
-
 export const FLAG_LABELS = {
   FR: 'France',
   ES: 'Espagne',
@@ -55,22 +48,16 @@ export const FLAG_LABELS = {
   DE: 'Allemagne',
 } as const satisfies Record<Flag, string>;
 
-// --- Limit labels ---
-
 export const LIMIT_LABELS = {
   NLHE: "No-Limit Hold'em",
   PLO5: 'Pot-Limit Omaha 5',
   PLO8: 'Pot-Limit Omaha Hi-Lo',
 } as const satisfies Record<Limit, string>;
 
-// --- Date labels ---
-
 export const DATE_LABELS = {
   today: 'Auj.',
   tomorrow: 'Dem.',
 } as const;
-
-// --- Registration labels ---
 
 export const REGISTRATION_LABELS = {
   register: (name: string) => `S'inscrire au tournoi ${name}`,
@@ -78,13 +65,25 @@ export const REGISTRATION_LABELS = {
   registered: 'Inscrit',
 } as const;
 
-// --- Filter defaults ---
-
 export const FILTER = {
-  budgetMin: 1,
-  budgetMax: 10_000,
   maxTournaments: 350,
   tripletSize: 3,
   maxResults: 200,
-  minTimeBetweenMs: 60 * 60 * 1000, // 1 hour in ms
+  minTimeBetweenMs: 60 * 60 * 1000,
+} as const;
+
+export const FILTER_LABELS = {
+  title: 'Filtrer',
+  budgetMinThumb: 'Budget minimum',
+  budgetMaxThumb: 'Budget maximum',
+  emptyState: 'Ajustez le budget puis recherchez',
+  search: 'Rechercher',
+  reset: 'Réinitialiser',
+  results: (count: number) =>
+    `${count} triplet${count > 1 ? 's' : ''} trouvé${count > 1 ? 's' : ''}`,
+  noResults: 'Aucun triplet trouvé',
+  limitReached: (limit: number) => `${limit} premiers résultats affichés`,
+  tripletTitle: (index: number) => `Triplet ${index + 1}`,
+  totalBuyIn: 'Total buy-in',
+  filterButton: 'Filtrer les tournois',
 } as const;
