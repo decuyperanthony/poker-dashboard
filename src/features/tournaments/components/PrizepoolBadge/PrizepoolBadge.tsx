@@ -9,4 +9,3 @@ export const PrizepoolBadge = ({ amount }: PrizepoolBadgeProps) => (
     {formatCurrency(amount)}
   </span>
 );
-

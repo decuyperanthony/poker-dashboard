@@ -16,4 +16,3 @@ export const FlagBadge = ({ flag }: FlagBadgeProps) => (
     />
   </div>
 );
-

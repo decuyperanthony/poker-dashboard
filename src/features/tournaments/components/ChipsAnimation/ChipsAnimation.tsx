@@ -175,7 +175,11 @@ const PokerChip = ({ index }: { index: number }) => {
 
 const chipIndices = Array.from({ length: CHIP_ANIMATION.count }, (_, i) => i);
 
-export const ChipsAnimationOverlay = ({ onComplete }: { onComplete: () => void }) => {
+export const ChipsAnimationOverlay = ({
+  onComplete,
+}: {
+  onComplete: () => void;
+}) => {
   // Trigger onComplete after totalDuration via a motion callback
   // Using a single exit animation on the group wrapper
   return (
@@ -210,4 +214,3 @@ export const ChipsAnimationOverlay = ({ onComplete }: { onComplete: () => void }
     </motion.div>
   );
 };
-

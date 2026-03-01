@@ -5,4 +5,3 @@ export const HeroBanner = () => (
     <img src={assets.hero} alt="Tournois" className="w-full object-cover" />
   </div>
 );
-

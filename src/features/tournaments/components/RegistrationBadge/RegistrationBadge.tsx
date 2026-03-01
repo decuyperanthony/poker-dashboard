@@ -19,4 +19,3 @@ export const RegistrationBadge = () => (
     <span>{SECTION_LABELS.registered}</span>
   </motion.div>
 );
-

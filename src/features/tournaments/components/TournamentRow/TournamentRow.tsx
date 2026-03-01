@@ -14,6 +14,7 @@ import {
 } from '@/constants';
 import { cn } from '@/lib/cn';
 
+import { TOURNAMENT_GRID_COLS } from '../../constants';
 import {
   formatCurrency,
   formatPlayers,
@@ -21,7 +22,6 @@ import {
 } from '../../utils';
 
 import { useChipAnimation } from '../../hooks/use-chip-animation';
-import { GRID_COLS } from '../ColumnHeaders';
 import { FlagBadge } from '../FlagBadge';
 import { PrizepoolBadge } from '../PrizepoolBadge';
 import { RegistrationBadge } from '../RegistrationBadge';
@@ -134,7 +134,7 @@ export const TournamentRow = memo(
         <button
           type="button"
           className={cn(
-            GRID_COLS,
+            TOURNAMENT_GRID_COLS,
             'relative w-full cursor-pointer rounded-xl bg-background pt-8 pb-1 text-left text-xs shadow-card',
             isRegistered && 'ring-2 ring-wina-success',
           )}
@@ -162,4 +162,3 @@ export const TournamentRow = memo(
 );
 
 TournamentRow.displayName = 'TournamentRow';
-

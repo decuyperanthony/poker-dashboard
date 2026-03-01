@@ -119,4 +119,3 @@ export const FilterDrawer = ({ filter }: FilterDrawerProps) => {
     </Drawer.Root>
   );
 };
-

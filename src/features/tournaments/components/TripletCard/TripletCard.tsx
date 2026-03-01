@@ -13,7 +13,11 @@ type TripletCardProps = {
   referenceDate: Date;
 };
 
-export const TripletCard = ({ triplet, index, referenceDate }: TripletCardProps) => (
+export const TripletCard = ({
+  triplet,
+  index,
+  referenceDate,
+}: TripletCardProps) => (
   <article className="space-y-2 rounded-xl bg-background p-3 shadow-card">
     <header className="flex items-center justify-between">
       <Typography as="span" variant="subtitle">
@@ -41,4 +45,3 @@ export const TripletCard = ({ triplet, index, referenceDate }: TripletCardProps)
     </ul>
   </article>
 );
-
