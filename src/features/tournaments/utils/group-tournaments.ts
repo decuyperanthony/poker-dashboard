@@ -1,31 +1,23 @@
 import type { Tournament } from '@/data';
 
-export type TournamentSection =
-  | { type: 'banner' }
-  | { type: 'row'; tournament: Tournament };
+export type TournamentSection = {
+  tournament: Tournament;
+  /** First tournament in a highlighted run — renders the "TOP TOURNOI" banner */
+  isFirstHighlighted: boolean;
+};
 
 /**
- * Groups tournaments into sections, inserting a "TOP TOURNOI" banner
- * before each consecutive run of highlighted tournaments.
+ * Builds a flat list of renderable sections from tournaments,
+ * marking the first tournament in each highlighted run.
  */
-export const groupTournaments = (
-  tournaments: ReadonlyArray<Tournament>,
+export const buildTournamentSections = (
+  tournaments: Tournament[],
 ): TournamentSection[] => {
-  const sections: TournamentSection[] = [];
   let inHighlightedGroup = false;
 
-  for (const tournament of tournaments) {
-    if (tournament.highlighted) {
-      if (!inHighlightedGroup) {
-        sections.push({ type: 'banner' });
-        inHighlightedGroup = true;
-      }
-    } else {
-      inHighlightedGroup = false;
-    }
-
-    sections.push({ type: 'row', tournament });
-  }
-
-  return sections;
+  return tournaments.map((tournament) => {
+    const isFirstHighlighted = !!tournament.highlighted && !inHighlightedGroup;
+    inHighlightedGroup = !!tournament.highlighted;
+    return { tournament, isFirstHighlighted };
+  });
 };

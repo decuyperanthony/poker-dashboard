@@ -25,23 +25,25 @@ const makeTournament = (overrides?: Partial<Tournament>): Tournament => ({
 const renderRow = (
   overrides?: Partial<Tournament> & {
     isRegistered?: boolean;
+    isTopTournament?: boolean;
     onToggleRegistration?: (id: number) => void;
   },
 ) => {
-  const { isRegistered, onToggleRegistration, ...tournamentOverrides } =
-    overrides ?? {};
+  const {
+    isRegistered,
+    isTopTournament,
+    onToggleRegistration,
+    ...tournamentOverrides
+  } = overrides ?? {};
 
   return render(
-    <table>
-      <tbody>
-        <TournamentRow
-          tournament={makeTournament(tournamentOverrides)}
-          referenceDate={refDate}
-          isRegistered={isRegistered ?? false}
-          onToggleRegistration={onToggleRegistration ?? noop}
-        />
-      </tbody>
-    </table>,
+    <TournamentRow
+      tournament={makeTournament(tournamentOverrides)}
+      referenceDate={refDate}
+      isRegistered={isRegistered ?? false}
+      isTopTournament={isTopTournament ?? false}
+      onToggleRegistration={onToggleRegistration ?? noop}
+    />,
   );
 };
 

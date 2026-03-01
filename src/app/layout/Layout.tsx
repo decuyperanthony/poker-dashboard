@@ -7,7 +7,7 @@ const Layout = () => {
   return (
     <div className="flex h-dvh flex-col font-archivo">
       <Header />
-      <main className="flex-1 overflow-y-auto bg-background-alt">
+      <main className="flex-1 overflow-y-auto overflow-x-hidden bg-background-page p-2">
         <Outlet />
       </main>
       <BottomNav />

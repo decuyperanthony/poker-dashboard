@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { Tournament } from '@/data';
 
-import { groupTournaments } from './group-tournaments';
+import { buildTournamentSections } from './group-tournaments';
 
 const makeTournament = (
   overrides: Partial<Tournament> & { tournamentId: number },
@@ -18,45 +18,44 @@ const makeTournament = (
   ...overrides,
 });
 
-describe('groupTournaments', () => {
+describe('buildTournamentSections', () => {
   it('returns empty array for no tournaments', () => {
-    expect(groupTournaments([])).toEqual([]);
+    expect(buildTournamentSections([])).toEqual([]);
   });
 
-  it('returns rows without banners when no highlighted', () => {
+  it('marks no tournament as first highlighted when none are highlighted', () => {
     const tournaments = [
       makeTournament({ tournamentId: 1 }),
       makeTournament({ tournamentId: 2 }),
     ];
-    const result = groupTournaments(tournaments);
+    const result = buildTournamentSections(tournaments);
     expect(result).toHaveLength(2);
-    expect(result.every((s) => s.type === 'row')).toBe(true);
+    expect(result.every((s) => !s.isFirstHighlighted)).toBe(true);
   });
 
-  it('inserts banner before first highlighted in a group', () => {
+  it('marks only the first tournament in a highlighted group', () => {
     const tournaments = [
       makeTournament({ tournamentId: 1 }),
       makeTournament({ tournamentId: 2, highlighted: true }),
       makeTournament({ tournamentId: 3, highlighted: true }),
       makeTournament({ tournamentId: 4 }),
     ];
-    const result = groupTournaments(tournaments);
-    expect(result).toHaveLength(5); // 4 rows + 1 banner
-    expect(result[0].type).toBe('row');
-    expect(result[1].type).toBe('banner');
-    expect(result[2].type).toBe('row');
-    expect(result[3].type).toBe('row');
-    expect(result[4].type).toBe('row');
+    const result = buildTournamentSections(tournaments);
+    expect(result).toHaveLength(4);
+    expect(result[0].isFirstHighlighted).toBe(false);
+    expect(result[1].isFirstHighlighted).toBe(true);
+    expect(result[2].isFirstHighlighted).toBe(false);
+    expect(result[3].isFirstHighlighted).toBe(false);
   });
 
-  it('inserts multiple banners for separate highlighted groups', () => {
+  it('marks first tournament in each separate highlighted group', () => {
     const tournaments = [
       makeTournament({ tournamentId: 1, highlighted: true }),
       makeTournament({ tournamentId: 2 }),
       makeTournament({ tournamentId: 3, highlighted: true }),
     ];
-    const result = groupTournaments(tournaments);
-    const banners = result.filter((s) => s.type === 'banner');
-    expect(banners).toHaveLength(2);
+    const result = buildTournamentSections(tournaments);
+    const firstHighlighted = result.filter((s) => s.isFirstHighlighted);
+    expect(firstHighlighted).toHaveLength(2);
   });
 });

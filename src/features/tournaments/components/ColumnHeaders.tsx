@@ -10,22 +10,35 @@ const Th = ({
   className?: string;
   children: ReactNode;
 }) => (
-  <th scope="col" className={cn('py-1.5', className)}>
+  <div
+    role="columnheader"
+    className={cn(
+      'py-2 font-bold text-foreground',
+      'text-(length:--font-size-2xs)',
+      className,
+    )}
+  >
     {children}
-  </th>
+  </div>
 );
+
+const GRID_COLS = 'grid grid-cols-[4.5rem_1fr_2.5rem_2.5rem_3.5rem_4.5rem]';
 
 const ColumnHeaders = () => (
-  <thead>
-    <tr className="bg-background text-left text-xs font-semibold uppercase tracking-wide text-white">
-      <Th className="w-[4.5rem] pl-2">{COLUMN_HEADERS.startDate}</Th>
-      <Th>{COLUMN_HEADERS.name}</Th>
-      <Th className="w-10 text-center">{COLUMN_HEADERS.limit}</Th>
-      <Th className="w-10 text-right">{COLUMN_HEADERS.nbPlayers}</Th>
-      <Th className="w-14 text-right">{COLUMN_HEADERS.buyIn}</Th>
-      <Th className="w-[4.5rem] pr-2 text-right">{COLUMN_HEADERS.prizepool}</Th>
-    </tr>
-  </thead>
+  <div
+    role="row"
+    className={cn(
+      GRID_COLS,
+      'items-center rounded-md border-b border-border bg-background text-left',
+    )}
+  >
+    <Th className="pl-3">{COLUMN_HEADERS.startDate}</Th>
+    <Th>{COLUMN_HEADERS.name}</Th>
+    <Th className="text-center">{COLUMN_HEADERS.limit}</Th>
+    <Th className="text-right">{COLUMN_HEADERS.nbPlayers}</Th>
+    <Th className="text-right">{COLUMN_HEADERS.buyIn}</Th>
+    <Th className="pr-3 text-right">{COLUMN_HEADERS.prizepool}</Th>
+  </div>
 );
 
-export { ColumnHeaders };
+export { ColumnHeaders, GRID_COLS };

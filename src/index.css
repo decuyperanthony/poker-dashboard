@@ -1,19 +1,40 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-background: #0d0d0d;
+  /* Page */
+  --color-background-page: #f2f2f2;
   --color-background-alt: #f0f1f5;
+
+  /* Surfaces (cards, headers, etc.) */
+  --color-background: #ffffff;
+
+  /* Text */
+  --color-foreground: #0d0d0d;
+  --color-muted: #6b7280;
+  --color-muted-foreground: #4b5563;
+
+  /* Borders */
+  --color-border: #e5e7eb;
+
+  /* Brand */
   --color-wina-accent: #aa0909;
   --color-wina-banner: #ffbf00;
   --color-wina-success: #33cc7f;
   --color-wina-success-dark: #145233;
   --color-wina-highlight: #fff8e1;
-  --color-foreground: #000000;
-  --color-muted: #6b7280;
-  --color-muted-foreground: #4b5563;
-  --color-separator: #e5e7eb;
+
+  /* Shadows */
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.16);
+
+  /* Typography */
   --font-size-2xs: 0.625rem;
+  --font-size-3xs: 0.5625rem;
   --font-archivo: 'Archivo Narrow', sans-serif;
+}
+
+html,
+body {
+  font-family: var(--font-archivo);
 }
 
 @font-face {

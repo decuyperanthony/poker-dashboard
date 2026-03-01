@@ -4,8 +4,6 @@ import { useRegistration } from '../hooks/use-registration';
 import { useTournamentSections } from '../hooks/use-tournament-sections';
 
 import { ColumnHeaders } from './ColumnHeaders';
-import { HeroBanner } from './HeroBanner';
-import { TopTournoiBanner } from './TopTournoiBanner';
 import { TournamentRow } from './TournamentRow';
 
 const TournamentList = () => {
@@ -13,32 +11,27 @@ const TournamentList = () => {
   const { registeredIds, toggleRegistration } = useRegistration();
 
   return (
-    <>
-      <HeroBanner />
-      <table className="w-full table-fixed">
-        <caption className="sr-only">
-          {SECTION_LABELS.tournamentListCaption}
-        </caption>
+    <div
+      role="table"
+      aria-label={SECTION_LABELS.tournamentListCaption}
+      className="space-y-2"
+    >
+      <div role="rowgroup">
         <ColumnHeaders />
-        <tbody>
-          {sections.map((section, index) =>
-            section.type === 'banner' ? (
-              <TopTournoiBanner key={`banner-${String(index)}`} />
-            ) : (
-              <TournamentRow
-                key={section.tournament.tournamentId}
-                tournament={section.tournament}
-                referenceDate={referenceDate}
-                isRegistered={registeredIds.has(
-                  section.tournament.tournamentId,
-                )}
-                onToggleRegistration={toggleRegistration}
-              />
-            ),
-          )}
-        </tbody>
-      </table>
-    </>
+      </div>
+      <div role="rowgroup" className="space-y-2">
+        {sections.map((section) => (
+          <TournamentRow
+            key={section.tournament.tournamentId}
+            tournament={section.tournament}
+            referenceDate={referenceDate}
+            isRegistered={registeredIds.has(section.tournament.tournamentId)}
+            isTopTournament={section.isFirstHighlighted}
+            onToggleRegistration={toggleRegistration}
+          />
+        ))}
+      </div>
+    </div>
   );
 };
 
