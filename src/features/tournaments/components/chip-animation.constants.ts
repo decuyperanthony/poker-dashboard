@@ -20,8 +20,8 @@ export const CHIP_ANIMATION = {
   fall: { stiffness: 260, damping: 18, mass: 0.8 },
   tumble: { rotateX: 25, rotateY: 15 },
   stackOffset: { x: 5, y: -3 },
-  fadeOut: { delay: 1.2, duration: 0.4 },
-  totalDuration: 1800,
+  fadeOut: { delayMs: 1200, durationMs: 400, exitScale: 0.85 },
+  totalDurationMs: 1800,
 } as const;
 
 export const SPARKLE = {

@@ -12,7 +12,7 @@ const TournamentList = () => {
 
   return (
     <div
-      role="table"
+      role="grid"
       aria-label={SECTION_LABELS.tournamentListCaption}
       className="space-y-2"
     >

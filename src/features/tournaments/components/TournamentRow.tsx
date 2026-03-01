@@ -6,6 +6,7 @@ import type { Tournament } from '@/data';
 
 import { assets } from '@/constants/assets';
 import {
+  FLAG_LABELS,
   ICON_LABELS,
   LIMIT_LABELS,
   REGISTRATION_LABELS,
@@ -19,7 +20,7 @@ import {
   formatTournamentDate,
 } from '../utils/formatters';
 
-import { useChipAnimation } from './ChipsAnimation';
+import { useChipAnimation } from '../hooks/use-chip-animation';
 import { GRID_COLS } from './ColumnHeaders';
 import { FlagBadge } from './FlagBadge';
 import { PrizepoolBadge } from './PrizepoolBadge';
@@ -40,7 +41,7 @@ const Cell = ({
   className?: string;
   children?: ReactNode;
 }) => (
-  <div role="cell" className={cn('text-muted-foreground', className)}>
+  <div role="gridcell" className={cn('text-muted-foreground', className)}>
     {children}
   </div>
 );
@@ -128,9 +129,11 @@ const TournamentRow = memo(
       }
     };
 
-    const ariaLabel = isRegistered
+    const countryName = FLAG_LABELS[tournament.flag];
+    const actionLabel = isRegistered
       ? REGISTRATION_LABELS.unregister(tournament.name)
       : REGISTRATION_LABELS.register(tournament.name);
+    const ariaLabel = `${actionLabel} — ${countryName}`;
 
     return (
       <div className={cn('relative', isTopTournament && 'mt-6.5')}>
@@ -151,9 +154,17 @@ const TournamentRow = memo(
           tabIndex={0}
           aria-label={ariaLabel}
         >
-          <div className="absolute -left-1.5 right-1.5 top-1 flex items-center gap-3">
+          <div
+            aria-hidden="true"
+            className="absolute -left-1.5 right-1.5 top-1 flex items-center gap-3"
+          >
             <FlagBadge flag={tournament.flag} />
             <CardTitle name={tournament.name} isRegistered={isRegistered} />
+          </div>
+          <div role="gridcell" className="sr-only">
+            <span role="status" aria-live="polite">
+              {isRegistered ? REGISTRATION_LABELS.registered : ''}
+            </span>
           </div>
           {AnimationOverlay}
           <CardDetails tournament={tournament} referenceDate={referenceDate} />

@@ -1,6 +1,4 @@
-import { type ReactNode, useCallback, useState } from 'react';
-
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 import {
   CHIP,
@@ -187,8 +185,8 @@ const ChipsAnimationOverlay = ({ onComplete }: { onComplete: () => void }) => {
       aria-hidden="true"
       initial={{ opacity: 1, scale: 1 }}
       animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.85 }}
-      transition={{ duration: CHIP_ANIMATION.fadeOut.duration, ease: 'easeIn' }}
+      exit={{ opacity: 0, scale: CHIP_ANIMATION.fadeOut.exitScale }}
+      transition={{ duration: CHIP_ANIMATION.fadeOut.durationMs / 1000, ease: 'easeIn' }}
       onAnimationComplete={(definition) => {
         // Only fire on exit animation (opacity goes to 0)
         if (
@@ -210,43 +208,4 @@ const ChipsAnimationOverlay = ({ onComplete }: { onComplete: () => void }) => {
   );
 };
 
-// ---------------------------------------------------------------------------
-// useChipAnimation — Reusable hook for triggering the animation
-// ---------------------------------------------------------------------------
-
-type UseChipAnimationReturn = {
-  triggerAnimation: () => void;
-  AnimationOverlay: ReactNode;
-};
-
-const useChipAnimation = (): UseChipAnimationReturn => {
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  const triggerAnimation = useCallback(() => {
-    if (isAnimating) return;
-    setIsAnimating(true);
-
-    // Schedule exit after fadeOut delay — AnimatePresence handles the exit anim
-    setTimeout(
-      () => {
-        setIsAnimating(false);
-      },
-      CHIP_ANIMATION.totalDuration - CHIP_ANIMATION.fadeOut.duration * 1000,
-    );
-  }, [isAnimating]);
-
-  const AnimationOverlay = (
-    <AnimatePresence>
-      {isAnimating && (
-        <ChipsAnimationOverlay
-          key="chips"
-          onComplete={() => setIsAnimating(false)}
-        />
-      )}
-    </AnimatePresence>
-  );
-
-  return { triggerAnimation, AnimationOverlay };
-};
-
-export { useChipAnimation };
+export { ChipsAnimationOverlay };

@@ -101,4 +101,13 @@ describe('TournamentRow', () => {
 
     expect(handler).toHaveBeenCalledWith(42);
   });
+
+  it('calls onToggleRegistration on Space key', () => {
+    const handler = vi.fn();
+    renderRow({ tournamentId: 42, onToggleRegistration: handler });
+
+    fireEvent.keyDown(screen.getByRole('row'), { key: ' ' });
+
+    expect(handler).toHaveBeenCalledWith(42);
+  });
 });
