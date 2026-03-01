@@ -85,5 +85,6 @@ export const FILTER = {
   budgetMax: 10_000,
   maxTournaments: 350,
   tripletSize: 3,
+  maxResults: 200,
   minTimeBetweenMs: 60 * 60 * 1000, // 1 hour in ms
 } as const;
