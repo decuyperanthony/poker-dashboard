@@ -186,7 +186,10 @@ const ChipsAnimationOverlay = ({ onComplete }: { onComplete: () => void }) => {
       initial={{ opacity: 1, scale: 1 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: CHIP_ANIMATION.fadeOut.exitScale }}
-      transition={{ duration: CHIP_ANIMATION.fadeOut.durationMs / 1000, ease: 'easeIn' }}
+      transition={{
+        duration: CHIP_ANIMATION.fadeOut.durationMs / 1000,
+        ease: 'easeIn',
+      }}
       onAnimationComplete={(definition) => {
         // Only fire on exit animation (opacity goes to 0)
         if (

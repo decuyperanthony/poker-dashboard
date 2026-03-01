@@ -242,8 +242,8 @@ describe('findTriplets', () => {
       const ONE_HOUR_MS = 60 * 60 * 1000;
 
       for (const triplet of results) {
-        const times = triplet.tournaments.map(
-          (t) => new Date(t.startDate).getTime(),
+        const times = triplet.tournaments.map((t) =>
+          new Date(t.startDate).getTime(),
         );
 
         // Check all 3 pairs

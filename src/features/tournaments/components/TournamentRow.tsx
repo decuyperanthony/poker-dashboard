@@ -40,9 +40,7 @@ const Cell = ({
 }: {
   className?: string;
   children?: ReactNode;
-}) => (
-  <div className={cn('text-muted-foreground', className)}>{children}</div>
-);
+}) => <div className={cn('text-muted-foreground', className)}>{children}</div>;
 
 const CardTitle = ({
   name,

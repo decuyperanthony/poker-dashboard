@@ -16,6 +16,9 @@
   /* Borders */
   --color-border: #e5e7eb;
 
+  /* Overlay */
+  --color-overlay: rgba(0, 0, 0, 0.5);
+
   /* Brand */
   --color-wina-accent: #aa0909;
   --color-wina-banner: #ffbf00;
