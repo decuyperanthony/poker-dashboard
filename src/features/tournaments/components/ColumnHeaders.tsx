@@ -3,25 +3,19 @@ import type { ReactNode } from 'react';
 import { COLUMN_HEADERS } from '@/constants';
 import { cn } from '@/lib/cn';
 
-const Th = ({
+const GRID_COLS = 'grid grid-cols-[4.5rem_1fr_2.5rem_2.5rem_3.5rem_4.5rem]';
+
+const GridCell = ({
   className,
   children,
 }: {
   className?: string;
   children: ReactNode;
 }) => (
-  <div
-    className={cn(
-      'py-2 font-bold text-foreground',
-      'text-(length:--font-size-2xs)',
-      className,
-    )}
-  >
+  <div className={cn('py-2 text-(length:--font-size-2xs) font-bold text-foreground', className)}>
     {children}
   </div>
 );
-
-const GRID_COLS = 'grid grid-cols-[4.5rem_1fr_2.5rem_2.5rem_3.5rem_4.5rem]';
 
 const ColumnHeaders = () => (
   <div
@@ -31,12 +25,12 @@ const ColumnHeaders = () => (
       'items-center rounded-md border-b border-border bg-background text-left',
     )}
   >
-    <Th className="pl-3">{COLUMN_HEADERS.startDate}</Th>
-    <Th>{COLUMN_HEADERS.name}</Th>
-    <Th className="text-center">{COLUMN_HEADERS.limit}</Th>
-    <Th className="text-right">{COLUMN_HEADERS.nbPlayers}</Th>
-    <Th className="text-right">{COLUMN_HEADERS.buyIn}</Th>
-    <Th className="pr-3 text-right">{COLUMN_HEADERS.prizepool}</Th>
+    <GridCell className="pl-3">{COLUMN_HEADERS.startDate}</GridCell>
+    <GridCell>{COLUMN_HEADERS.name}</GridCell>
+    <GridCell className="text-center">{COLUMN_HEADERS.limit}</GridCell>
+    <GridCell className="text-right">{COLUMN_HEADERS.nbPlayers}</GridCell>
+    <GridCell className="text-right">{COLUMN_HEADERS.buyIn}</GridCell>
+    <GridCell className="pr-3 text-right">{COLUMN_HEADERS.prizepool}</GridCell>
   </div>
 );
 
