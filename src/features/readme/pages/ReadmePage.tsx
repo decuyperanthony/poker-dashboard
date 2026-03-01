@@ -6,4 +6,4 @@ const ReadmePage = () => {
   );
 };
 
-export default ReadmePage;
+export { ReadmePage };

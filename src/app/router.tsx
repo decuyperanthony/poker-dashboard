@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
-import { Layout } from '@/app/layout/Layout';
+import { Layout } from '@/app/layout';
 import { routes } from '@/app/routes';
 import { ROUTES } from '@/constants';
 

@@ -1,0 +1,1 @@
+export { PrizepoolBadge } from './PrizepoolBadge';

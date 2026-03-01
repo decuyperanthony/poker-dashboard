@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui';
 import { FILTER_LABELS } from '@/constants';
 
 import { FilterDrawer } from '../components/FilterDrawer';
@@ -16,16 +16,7 @@ const HomePage = () => {
         {FILTER_LABELS.title}
       </Button>
       <TournamentList />
-      <FilterDrawer
-        isOpen={filter.isOpen}
-        onClose={filter.close}
-        range={filter.range}
-        maxTotalBuyIn={filter.maxTotalBuyIn}
-        results={filter.results}
-        onRangeChange={filter.setRange}
-        onSearch={filter.search}
-        onReset={filter.reset}
-      />
+      <FilterDrawer filter={filter} />
     </div>
   );
 };
