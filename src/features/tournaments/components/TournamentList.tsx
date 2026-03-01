@@ -11,15 +11,10 @@ const TournamentList = () => {
   const { registeredIds, toggleRegistration } = useRegistration();
 
   return (
-    <div
-      role="grid"
-      aria-label={SECTION_LABELS.tournamentListCaption}
-      className="space-y-2"
-    >
-      <div role="rowgroup">
-        <ColumnHeaders />
-      </div>
-      <div role="rowgroup" className="space-y-2">
+    <section aria-label={SECTION_LABELS.tournamentListCaption} className="space-y-2">
+      <ColumnHeaders />
+      {/* eslint-disable-next-line jsx-a11y/no-redundant-roles -- explicit role needed: Safari removes implicit list role when list-style:none (Tailwind reset) */}
+      <ul role="list" className="space-y-2">
         {sections.map((section) => (
           <TournamentRow
             key={section.tournament.tournamentId}
@@ -30,8 +25,8 @@ const TournamentList = () => {
             onToggleRegistration={toggleRegistration}
           />
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 };
 

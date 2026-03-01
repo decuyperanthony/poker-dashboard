@@ -37,6 +37,12 @@ body {
   font-family: var(--font-archivo);
 }
 
+*:focus-visible {
+  outline: 2px solid var(--color-wina-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 @font-face {
   font-family: 'Archivo Narrow';
   src: url('/fonts/ArchivoNarrow-Regular.ttf') format('truetype');

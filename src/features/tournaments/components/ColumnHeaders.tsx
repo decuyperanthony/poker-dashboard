@@ -11,7 +11,6 @@ const Th = ({
   children: ReactNode;
 }) => (
   <div
-    role="columnheader"
     className={cn(
       'py-2 font-bold text-foreground',
       'text-(length:--font-size-2xs)',
@@ -26,7 +25,7 @@ const GRID_COLS = 'grid grid-cols-[4.5rem_1fr_2.5rem_2.5rem_3.5rem_4.5rem]';
 
 const ColumnHeaders = () => (
   <div
-    role="row"
+    aria-hidden="true"
     className={cn(
       GRID_COLS,
       'items-center rounded-md border-b border-border bg-background text-left',

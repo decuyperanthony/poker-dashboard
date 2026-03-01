@@ -88,26 +88,34 @@ describe('TournamentRow', () => {
     const handler = vi.fn();
     renderRow({ tournamentId: 42, onToggleRegistration: handler });
 
-    fireEvent.click(screen.getByRole('row'));
+    fireEvent.click(screen.getByRole('button'));
 
     expect(handler).toHaveBeenCalledWith(42);
   });
 
-  it('calls onToggleRegistration on Enter key', () => {
-    const handler = vi.fn();
-    renderRow({ tournamentId: 42, onToggleRegistration: handler });
+  it('has accessible label for registration action', () => {
+    renderRow({ isRegistered: false });
 
-    fireEvent.keyDown(screen.getByRole('row'), { key: 'Enter' });
-
-    expect(handler).toHaveBeenCalledWith(42);
+    expect(
+      screen.getByRole('button', {
+        name: /S'inscrire au tournoi TERMINATOR/,
+      }),
+    ).toBeInTheDocument();
   });
 
-  it('calls onToggleRegistration on Space key', () => {
-    const handler = vi.fn();
-    renderRow({ tournamentId: 42, onToggleRegistration: handler });
+  it('switches accessible label when registered', () => {
+    renderRow({ isRegistered: true });
 
-    fireEvent.keyDown(screen.getByRole('row'), { key: ' ' });
+    expect(
+      screen.getByRole('button', {
+        name: /Se désinscrire du tournoi TERMINATOR/,
+      }),
+    ).toBeInTheDocument();
+  });
 
-    expect(handler).toHaveBeenCalledWith(42);
+  it('announces registration status to screen readers', () => {
+    renderRow({ isRegistered: true });
+
+    expect(screen.getByRole('status')).toHaveTextContent('Inscrit');
   });
 });

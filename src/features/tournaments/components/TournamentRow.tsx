@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode, memo } from 'react';
+import { type ReactNode, memo } from 'react';
 
 import { AnimatePresence } from 'framer-motion';
 
@@ -41,9 +41,7 @@ const Cell = ({
   className?: string;
   children?: ReactNode;
 }) => (
-  <div role="gridcell" className={cn('text-muted-foreground', className)}>
-    {children}
-  </div>
+  <div className={cn('text-muted-foreground', className)}>{children}</div>
 );
 
 const CardTitle = ({
@@ -122,13 +120,6 @@ const TournamentRow = memo(
       onToggleRegistration(tournament.tournamentId);
     };
 
-    const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        handleClick();
-      }
-    };
-
     const countryName = FLAG_LABELS[tournament.flag];
     const actionLabel = isRegistered
       ? REGISTRATION_LABELS.unregister(tournament.name)
@@ -136,22 +127,20 @@ const TournamentRow = memo(
     const ariaLabel = `${actionLabel} — ${countryName}`;
 
     return (
-      <div className={cn('relative', isTopTournament && 'mt-6.5')}>
+      <li className={cn('relative', isTopTournament && 'mt-6.5')}>
         {isTopTournament && (
           <div className="absolute inset-x-0 -top-4.5 rounded-xl bg-wina-banner px-3 pb-5 pt-0.5 text-xs font-bold uppercase tracking-wider text-foreground">
             {SECTION_LABELS.topTournament}
           </div>
         )}
-        <div
-          role="row"
+        <button
+          type="button"
           className={cn(
             GRID_COLS,
-            'relative cursor-pointer rounded-xl bg-background pt-8 pb-1 text-xs shadow-card',
+            'relative w-full cursor-pointer rounded-xl bg-background pt-8 pb-1 text-left text-xs shadow-card',
             isRegistered && 'ring-2 ring-wina-success',
           )}
           onClick={handleClick}
-          onKeyDown={handleKeyDown}
-          tabIndex={0}
           aria-label={ariaLabel}
         >
           <div
@@ -161,15 +150,15 @@ const TournamentRow = memo(
             <FlagBadge flag={tournament.flag} />
             <CardTitle name={tournament.name} isRegistered={isRegistered} />
           </div>
-          <div role="gridcell" className="sr-only">
+          <div className="sr-only">
             <span role="status" aria-live="polite">
               {isRegistered ? REGISTRATION_LABELS.registered : ''}
             </span>
           </div>
           {AnimationOverlay}
           <CardDetails tournament={tournament} referenceDate={referenceDate} />
-        </div>
-      </div>
+        </button>
+      </li>
     );
   },
 );
