@@ -1,1 +1,1 @@
-export { default as ReadmePage } from './pages/ReadmePage';
+export { ReadmePage } from './pages/ReadmePage';

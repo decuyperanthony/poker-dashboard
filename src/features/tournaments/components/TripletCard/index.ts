@@ -1,0 +1,1 @@
+export { TripletCard } from './TripletCard';
