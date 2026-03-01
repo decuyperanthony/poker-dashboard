@@ -70,6 +70,14 @@ export const DATE_LABELS = {
   tomorrow: 'Dem.',
 } as const;
 
+// --- Registration labels ---
+
+export const REGISTRATION_LABELS = {
+  register: (name: string) => `S'inscrire au tournoi ${name}`,
+  unregister: (name: string) => `Se désinscrire du tournoi ${name}`,
+  registered: 'Inscrit',
+} as const;
+
 // --- Filter defaults ---
 
 export const FILTER = {
@@ -77,5 +85,6 @@ export const FILTER = {
   budgetMax: 10_000,
   maxTournaments: 350,
   tripletSize: 3,
+  maxResults: 200,
   minTimeBetweenMs: 60 * 60 * 1000, // 1 hour in ms
 } as const;

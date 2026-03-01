@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { tournaments } from '@/data';
 
-import { groupTournaments } from '../utils/group-tournaments';
+import { buildTournamentSections } from '../utils/group-tournaments';
 
 export const useTournamentSections = () => {
   const referenceDate = useMemo(() => {
@@ -13,7 +13,7 @@ export const useTournamentSections = () => {
     return earliest;
   }, []);
 
-  const sections = useMemo(() => groupTournaments(tournaments), []);
+  const sections = useMemo(() => buildTournamentSections(tournaments), []);
 
   return { sections, referenceDate };
 };

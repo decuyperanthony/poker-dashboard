@@ -1,9 +1,17 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, memo } from 'react';
+
+import { AnimatePresence } from 'framer-motion';
 
 import type { Tournament } from '@/data';
 
 import { assets } from '@/constants/assets';
-import { FLAG_LABELS, ICON_LABELS, LIMIT_LABELS } from '@/constants';
+import {
+  FLAG_LABELS,
+  ICON_LABELS,
+  LIMIT_LABELS,
+  REGISTRATION_LABELS,
+  SECTION_LABELS,
+} from '@/constants';
 import { cn } from '@/lib/cn';
 
 import {
@@ -12,81 +20,149 @@ import {
   formatTournamentDate,
 } from '../utils/formatters';
 
+import { useChipAnimation } from '../hooks/use-chip-animation';
+import { GRID_COLS } from './ColumnHeaders';
+import { FlagBadge } from './FlagBadge';
+import { PrizepoolBadge } from './PrizepoolBadge';
+import { RegistrationBadge } from './RegistrationBadge';
+
 type TournamentRowProps = {
   tournament: Tournament;
   referenceDate: Date;
+  isRegistered: boolean;
+  isTopTournament: boolean;
+  onToggleRegistration: (tournamentId: number) => void;
 };
 
-const Td = ({
+const Cell = ({
   className,
   children,
 }: {
   className?: string;
-  children: ReactNode;
-}) => <td className={cn('py-1.5 align-middle', className)}>{children}</td>;
+  children?: ReactNode;
+}) => (
+  <div className={cn('text-muted-foreground', className)}>{children}</div>
+);
 
-const TournamentRow = ({ tournament, referenceDate }: TournamentRowProps) => (
-  <tr
-    className={cn(
-      'border-b border-separator text-xs',
-      tournament.highlighted && 'bg-wina-highlight',
-    )}
-  >
-    {/* Column 1: Flag + Date */}
-    <Td className="pl-2">
-      <div className="flex flex-col items-center gap-0.5">
+const CardTitle = ({
+  name,
+  isRegistered,
+}: Pick<Tournament, 'name'> & Pick<TournamentRowProps, 'isRegistered'>) => (
+  <div className="relative min-w-0 flex-1">
+    <span className="block truncate pr-12 text-sm font-bold leading-tight">
+      {name}
+    </span>
+    <div className="absolute right-0 top-1/2 -translate-y-1/2">
+      <AnimatePresence>{isRegistered && <RegistrationBadge />}</AnimatePresence>
+    </div>
+  </div>
+);
+
+const CardDetails = ({
+  tournament,
+  referenceDate,
+}: {
+  tournament: Tournament;
+  referenceDate: Date;
+}) => (
+  <>
+    <Cell className="pl-1.5 text-left">
+      <span className="whitespace-nowrap font-semibold text-3xs text-foreground">
+        {formatTournamentDate(tournament.startDate, referenceDate)}
+      </span>
+    </Cell>
+
+    <Cell className="flex items-center gap-0.5">
+      {tournament.icons.map((icon) => (
         <img
-          src={assets.flags[tournament.flag]}
-          alt={FLAG_LABELS[tournament.flag]}
-          className="size-5 rounded-sm object-cover"
+          key={icon}
+          src={assets.icons[icon]}
+          alt={ICON_LABELS[icon]}
+          className="size-2.5 rounded-xs"
         />
-        <span className="whitespace-nowrap text-2xs text-muted">
-          {formatTournamentDate(tournament.startDate, referenceDate)}
-        </span>
-      </div>
-    </Td>
+      ))}
+    </Cell>
 
-    {/* Column 2: Name + Icons */}
-    <Td>
-      <div className="flex flex-col gap-0.5">
-        <span className="truncate text-xs font-bold leading-tight">
-          {tournament.name}
-        </span>
-        <div className="flex gap-0.5">
-          {tournament.icons.map((icon) => (
-            <img
-              key={icon}
-              src={assets.icons[icon]}
-              alt={ICON_LABELS[icon]}
-              className="size-4"
-            />
-          ))}
-        </div>
-      </div>
-    </Td>
-
-    {/* Column 3: Limit */}
-    <Td className="text-center text-2xs text-muted-foreground">
+    <Cell className="text-center text-2xs">
       <abbr title={LIMIT_LABELS[tournament.limit]} className="no-underline">
         {tournament.limit}
       </abbr>
-    </Td>
+    </Cell>
 
-    {/* Column 4: Players */}
-    <Td className="text-right tabular-nums">
+    <Cell className="text-right tabular-nums">
       {formatPlayers(tournament.nbPlayers)}
-    </Td>
+    </Cell>
 
-    {/* Column 5: Buy-in */}
-    <Td className="text-right tabular-nums">
+    <Cell className="text-right tabular-nums">
       {formatCurrency(tournament.buyIn)}
-    </Td>
+    </Cell>
 
-    {/* Column 6: Prizepool */}
-    <Td className="pr-2 text-right font-bold tabular-nums text-wina-accent">
-      {formatCurrency(tournament.prizepool)}
-    </Td>
-  </tr>
+    <Cell className="pr-1.5 text-right">
+      <PrizepoolBadge amount={tournament.prizepool} />
+    </Cell>
+  </>
 );
+
+const TournamentRow = memo(
+  ({
+    tournament,
+    referenceDate,
+    isRegistered,
+    isTopTournament,
+    onToggleRegistration,
+  }: TournamentRowProps) => {
+    const { triggerAnimation, AnimationOverlay } = useChipAnimation();
+
+    const handleClick = () => {
+      if (!isRegistered) {
+        triggerAnimation();
+      }
+      onToggleRegistration(tournament.tournamentId);
+    };
+
+    const countryName = FLAG_LABELS[tournament.flag];
+    const actionLabel = isRegistered
+      ? REGISTRATION_LABELS.unregister(tournament.name)
+      : REGISTRATION_LABELS.register(tournament.name);
+    const ariaLabel = `${actionLabel} — ${countryName}`;
+
+    return (
+      <li className={cn('relative', isTopTournament && 'mt-6.5')}>
+        {isTopTournament && (
+          <div className="absolute inset-x-0 -top-4.5 rounded-xl bg-wina-banner px-3 pb-5 pt-0.5 text-xs font-bold uppercase tracking-wider text-foreground">
+            {SECTION_LABELS.topTournament}
+          </div>
+        )}
+        <button
+          type="button"
+          className={cn(
+            GRID_COLS,
+            'relative w-full cursor-pointer rounded-xl bg-background pt-8 pb-1 text-left text-xs shadow-card',
+            isRegistered && 'ring-2 ring-wina-success',
+          )}
+          onClick={handleClick}
+          aria-label={ariaLabel}
+        >
+          <div
+            aria-hidden="true"
+            className="absolute -left-1.5 right-1.5 top-1 flex items-center gap-3"
+          >
+            <FlagBadge flag={tournament.flag} />
+            <CardTitle name={tournament.name} isRegistered={isRegistered} />
+          </div>
+          <div className="sr-only">
+            <span role="status" aria-live="polite">
+              {isRegistered ? REGISTRATION_LABELS.registered : ''}
+            </span>
+          </div>
+          {AnimationOverlay}
+          <CardDetails tournament={tournament} referenceDate={referenceDate} />
+        </button>
+      </li>
+    );
+  },
+);
+
+TournamentRow.displayName = 'TournamentRow';
 
 export { TournamentRow };

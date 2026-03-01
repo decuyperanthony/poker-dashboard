@@ -6,11 +6,6 @@ import { COLUMN_HEADERS, SECTION_LABELS } from '@/constants';
 import { TournamentList } from './TournamentList';
 
 describe('TournamentList', () => {
-  it('renders the hero banner', () => {
-    render(<TournamentList />);
-    expect(screen.getByAltText('Tournois')).toBeInTheDocument();
-  });
-
   it('renders column headers', () => {
     render(<TournamentList />);
     expect(screen.getByText(COLUMN_HEADERS.startDate)).toBeInTheDocument();
