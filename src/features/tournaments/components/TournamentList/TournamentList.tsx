@@ -2,6 +2,7 @@ import { SECTION_LABELS } from '@/constants';
 
 import { useRegistration } from '../../hooks/use-registration';
 import { useTournamentSections } from '../../hooks/use-tournament-sections';
+import { useVirtualTournamentList } from '../../hooks/use-virtual-tournament-list';
 
 import { ColumnHeaders } from '../ColumnHeaders';
 import { TournamentRow } from '../TournamentRow';
@@ -9,6 +10,7 @@ import { TournamentRow } from '../TournamentRow';
 export const TournamentList = () => {
   const { sections, referenceDate } = useTournamentSections();
   const { toggleRegistration } = useRegistration();
+  const virtualizer = useVirtualTournamentList(sections);
 
   return (
     <section
@@ -16,18 +18,32 @@ export const TournamentList = () => {
       className="space-y-2"
     >
       <ColumnHeaders />
-      {/* eslint-disable-next-line jsx-a11y/no-redundant-roles -- explicit role needed: Safari removes implicit list role when list-style:none (Tailwind reset) */}
-      <ul role="list" className="space-y-2">
-        {sections.map((section) => (
-          <TournamentRow
-            key={section.tournament.tournamentId}
-            tournament={section.tournament}
-            referenceDate={referenceDate}
-            isTopTournament={section.isFirstHighlighted}
-            onToggleRegistration={toggleRegistration}
-          />
-        ))}
-      </ul>
+      <div
+        role="list"
+        className="relative w-full"
+        style={{ height: virtualizer.getTotalSize() }}
+      >
+        {virtualizer.getVirtualItems().map((virtualItem) => {
+          const section = sections[virtualItem.index];
+          return (
+            <div
+              key={section.tournament.tournamentId}
+              role="listitem"
+              className="absolute left-0 top-0 w-full"
+              style={{ transform: `translateY(${virtualItem.start}px)` }}
+              ref={virtualizer.measureElement}
+              data-index={virtualItem.index}
+            >
+              <TournamentRow
+                tournament={section.tournament}
+                referenceDate={referenceDate}
+                isTopTournament={section.isFirstHighlighted}
+                onToggleRegistration={toggleRegistration}
+              />
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 };

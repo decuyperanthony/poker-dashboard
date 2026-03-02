@@ -1,8 +1,11 @@
 import { motion } from 'framer-motion';
 
+import './chip-animation.css';
+
 import {
   CHIP,
   CHIP_ANIMATION,
+  CSS_TIMING,
   PERSPECTIVE,
   SPARKLE,
 } from './chip-animation.constants';
@@ -64,12 +67,18 @@ const ChipFace = () => (
 );
 
 // ---------------------------------------------------------------------------
-// SparkleParticle — Golden burst particle (deterministic golden-angle position)
+// SparkleParticle — Golden burst particle (CSS @keyframes, not Framer Motion)
 // ---------------------------------------------------------------------------
 
 const GOLDEN_ANGLE = 137.508;
 
-const SparkleParticle = ({ index }: { index: number }) => {
+const SparkleParticle = ({
+  index,
+  delayMs,
+}: {
+  index: number;
+  delayMs: number;
+}) => {
   const angle = (index * GOLDEN_ANGLE * Math.PI) / 180;
   const size =
     SPARKLE.sizeMin +
@@ -77,7 +86,7 @@ const SparkleParticle = ({ index }: { index: number }) => {
   const distance = SPARKLE.spread * (0.5 + ((index * 13 + 5) % 10) / 20);
 
   return (
-    <motion.div
+    <div
       className="absolute left-1/2 top-1/2 rounded-full"
       style={{
         width: size,
@@ -85,20 +94,9 @@ const SparkleParticle = ({ index }: { index: number }) => {
         backgroundColor: SPARKLE.color,
         marginLeft: -size / 2,
         marginTop: -size / 2,
-        willChange: 'transform, opacity',
-      }}
-      initial={{ x: 0, y: 0, opacity: 1, scale: 0 }}
-      animate={{
-        x: Math.cos(angle) * distance,
-        y: Math.sin(angle) * distance,
-        opacity: 0,
-        scale: 1,
-      }}
-      transition={{
-        x: { type: 'spring', ...SPARKLE.spring },
-        y: { type: 'spring', ...SPARKLE.spring },
-        opacity: { duration: 0.6, delay: 0.2 },
-        scale: { duration: 0.15 },
+        '--sparkle-tx': `${Math.cos(angle) * distance}px`,
+        '--sparkle-ty': `${Math.sin(angle) * distance}px`,
+        animation: `sparkle-burst ${CSS_TIMING.sparkleBurst.durationMs}ms ${CSS_TIMING.sparkleBurst.easing} ${delayMs}ms both`,
       }}
     />
   );
@@ -110,67 +108,45 @@ const SparkleParticle = ({ index }: { index: number }) => {
 
 const sparkleIndices = Array.from({ length: SPARKLE.count }, (_, i) => i);
 
-const SparkleGroup = () => (
-  <>
+const SparkleGroup = ({ delayMs }: { delayMs: number }) => (
+  <div
+    style={{
+      animation: `sparkle-fade-in ${CSS_TIMING.sparkleFadeIn.durationMs}ms ${CSS_TIMING.sparkleFadeIn.easing} ${delayMs}ms both`,
+    }}
+  >
     {sparkleIndices.map((i) => (
-      <SparkleParticle key={i} index={i} />
+      <SparkleParticle key={i} index={i} delayMs={delayMs} />
     ))}
-  </>
+  </div>
 );
 
 // ---------------------------------------------------------------------------
-// PokerChip — Single animated chip with spring fall + 3D tumble + sparkles
+// PokerChip — CSS @keyframes enter (compositor thread) + sparkles
 // ---------------------------------------------------------------------------
 
 const PokerChip = ({ index }: { index: number }) => {
-  const delay = index * CHIP_ANIMATION.staggerDelay;
+  const delayMs = index * CHIP_ANIMATION.staggerDelay * 1000;
   const offsetX = index * CHIP_ANIMATION.stackOffset.x;
   const offsetY = index * CHIP_ANIMATION.stackOffset.y;
+  const sparkleDelayMs = delayMs + CSS_TIMING.sparkleFadeIn.delayOffsetMs;
 
   return (
-    <motion.div
+    <div
       className="absolute left-1/2 top-1/2"
       style={{
-        willChange: 'transform, opacity',
         marginLeft: -CHIP.size / 2 + offsetX,
         marginTop: -CHIP.size / 2 + offsetY,
-      }}
-      initial={{
-        y: -80,
-        rotateX: 0,
-        rotateY: 0,
-        scale: 0.5,
-        opacity: 0,
-      }}
-      animate={{
-        y: 0,
-        rotateX: CHIP_ANIMATION.tumble.rotateX,
-        rotateY: CHIP_ANIMATION.tumble.rotateY,
-        scale: 1,
-        opacity: 1,
-      }}
-      transition={{
-        y: { type: 'spring', ...CHIP_ANIMATION.fall, delay },
-        rotateX: { type: 'spring', ...CHIP_ANIMATION.fall, delay },
-        rotateY: { type: 'spring', ...CHIP_ANIMATION.fall, delay },
-        scale: { type: 'spring', stiffness: 400, damping: 25, delay },
-        opacity: { duration: 0.15, delay },
+        animation: `chip-enter ${CSS_TIMING.chipEnter.durationMs}ms ${CSS_TIMING.chipEnter.easing} ${delayMs}ms both`,
       }}
     >
       <ChipFace />
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: delay + 0.25 }}
-      >
-        <SparkleGroup />
-      </motion.div>
-    </motion.div>
+      <SparkleGroup delayMs={sparkleDelayMs} />
+    </div>
   );
 };
 
 // ---------------------------------------------------------------------------
-// ChipsAnimationOverlay — Orchestrates all chips + grouped exit
+// ChipsAnimationOverlay — CSS enter for children, Framer Motion exit for group
 // ---------------------------------------------------------------------------
 
 const chipIndices = Array.from({ length: CHIP_ANIMATION.count }, (_, i) => i);
@@ -179,38 +155,33 @@ export const ChipsAnimationOverlay = ({
   onComplete,
 }: {
   onComplete: () => void;
-}) => {
-  // Trigger onComplete after totalDuration via a motion callback
-  // Using a single exit animation on the group wrapper
-  return (
-    <motion.div
-      className="pointer-events-none absolute inset-0"
-      style={{ perspective: PERSPECTIVE }}
-      aria-hidden="true"
-      initial={{ opacity: 1, scale: 1 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: CHIP_ANIMATION.fadeOut.exitScale }}
-      transition={{
-        duration: CHIP_ANIMATION.fadeOut.durationMs / 1000,
-        ease: 'easeIn',
-      }}
-      onAnimationComplete={(definition) => {
-        // Only fire on exit animation (opacity goes to 0)
-        if (
-          typeof definition === 'object' &&
-          definition !== null &&
-          'opacity' in definition &&
-          definition.opacity === 0
-        ) {
-          onComplete();
-        }
-      }}
-    >
-      <div className="relative size-full" style={{ perspective: PERSPECTIVE }}>
-        {chipIndices.map((i) => (
-          <PokerChip key={i} index={i} />
-        ))}
-      </div>
-    </motion.div>
-  );
-};
+}) => (
+  <motion.div
+    className="pointer-events-none absolute inset-0"
+    style={{ perspective: PERSPECTIVE }}
+    aria-hidden="true"
+    initial={{ opacity: 1, scale: 1 }}
+    animate={{ opacity: 1, scale: 1 }}
+    exit={{ opacity: 0, scale: CHIP_ANIMATION.fadeOut.exitScale }}
+    transition={{
+      duration: CHIP_ANIMATION.fadeOut.durationMs / 1000,
+      ease: 'easeIn',
+    }}
+    onAnimationComplete={(definition) => {
+      if (
+        typeof definition === 'object' &&
+        definition !== null &&
+        'opacity' in definition &&
+        definition.opacity === 0
+      ) {
+        onComplete();
+      }
+    }}
+  >
+    <div className="relative size-full" style={{ perspective: PERSPECTIVE }}>
+      {chipIndices.map((i) => (
+        <PokerChip key={i} index={i} />
+      ))}
+    </div>
+  </motion.div>
+);

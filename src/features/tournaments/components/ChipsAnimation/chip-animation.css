@@ -1,0 +1,42 @@
+/* Chip entry — runs on compositor thread, immune to main-thread jank.
+ * Approximates a spring with cubic-bezier overshoot. */
+@keyframes chip-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-80px) rotateX(0deg) rotateY(0deg) scale(0.5);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(25deg) rotateY(15deg) scale(1);
+  }
+}
+
+/* Sparkle wrapper — delayed appearance synced with chip landing */
+@keyframes sparkle-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Sparkle particle — burst outward from center, fade out.
+ * Target position read from --sparkle-tx / --sparkle-ty custom properties. */
+@keyframes sparkle-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sparkle-tx), var(--sparkle-ty)) scale(0.8);
+  }
+}

@@ -65,6 +65,8 @@ export const REGISTRATION_LABELS = {
   registered: 'Inscrit',
 } as const;
 
+export const MAIN_CONTENT_ID = 'main-content';
+
 export const FILTER = {
   maxTournaments: 350,
   tripletSize: 3,
