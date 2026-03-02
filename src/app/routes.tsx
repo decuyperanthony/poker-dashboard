@@ -1,9 +1,12 @@
-import { type ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 
 import { ROUTES, TAB_LABELS } from '@/constants';
 import { assets } from '@/constants/assets';
-import { ReadmePage } from '@/features/readme';
 import { HomePage } from '@/features/tournaments';
+
+const LazyReadmePage = lazy(() =>
+  import('@/features/readme').then((m) => ({ default: m.ReadmePage })),
+);
 
 type AppRoute = {
   path: string;
@@ -26,6 +29,10 @@ export const routes = [
     label: TAB_LABELS.readme,
     iconActive: assets.tabbar.readmeActive,
     iconInactive: assets.tabbar.readmeInactive,
-    element: <ReadmePage />,
+    element: (
+      <Suspense fallback={null}>
+        <LazyReadmePage />
+      </Suspense>
+    ),
   },
 ] satisfies AppRoute[];
