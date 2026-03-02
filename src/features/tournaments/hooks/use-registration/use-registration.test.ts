@@ -1,40 +1,40 @@
-import { act, renderHook } from '@testing-library/react';
+import { renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { useRegistration } from './use-registration';
 
 describe('useRegistration', () => {
-  it('starts with no registrations', () => {
+  it('returns true on first toggle (register)', () => {
     const { result } = renderHook(() => useRegistration());
 
-    expect(result.current.registeredIds.size).toBe(0);
+    expect(result.current.toggleRegistration(42)).toBe(true);
   });
 
-  it('adds an ID on first toggle', () => {
+  it('returns false on second toggle (unregister)', () => {
     const { result } = renderHook(() => useRegistration());
 
-    act(() => result.current.toggleRegistration(42));
+    result.current.toggleRegistration(42);
 
-    expect(result.current.registeredIds.has(42)).toBe(true);
+    expect(result.current.toggleRegistration(42)).toBe(false);
   });
 
-  it('removes an ID on second toggle', () => {
+  it('re-registers after unregister', () => {
     const { result } = renderHook(() => useRegistration());
 
-    act(() => result.current.toggleRegistration(42));
-    act(() => result.current.toggleRegistration(42));
+    result.current.toggleRegistration(42);
+    result.current.toggleRegistration(42);
 
-    expect(result.current.registeredIds.has(42)).toBe(false);
+    expect(result.current.toggleRegistration(42)).toBe(true);
   });
 
   it('handles multiple IDs independently', () => {
     const { result } = renderHook(() => useRegistration());
 
-    act(() => result.current.toggleRegistration(1));
-    act(() => result.current.toggleRegistration(2));
-    act(() => result.current.toggleRegistration(1));
+    expect(result.current.toggleRegistration(1)).toBe(true);
+    expect(result.current.toggleRegistration(2)).toBe(true);
+    expect(result.current.toggleRegistration(1)).toBe(false);
 
-    expect(result.current.registeredIds.has(1)).toBe(false);
-    expect(result.current.registeredIds.has(2)).toBe(true);
+    // ID 2 still registered
+    expect(result.current.toggleRegistration(2)).toBe(false);
   });
 });

@@ -184,7 +184,7 @@ export const ChipsAnimationOverlay = ({
   // Using a single exit animation on the group wrapper
   return (
     <motion.div
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0"
       style={{ perspective: PERSPECTIVE }}
       aria-hidden="true"
       initial={{ opacity: 1, scale: 1 }}

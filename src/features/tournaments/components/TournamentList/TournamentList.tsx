@@ -8,7 +8,7 @@ import { TournamentRow } from '../TournamentRow';
 
 export const TournamentList = () => {
   const { sections, referenceDate } = useTournamentSections();
-  const { registeredIds, toggleRegistration } = useRegistration();
+  const { toggleRegistration } = useRegistration();
 
   return (
     <section
@@ -23,7 +23,6 @@ export const TournamentList = () => {
             key={section.tournament.tournamentId}
             tournament={section.tournament}
             referenceDate={referenceDate}
-            isRegistered={registeredIds.has(section.tournament.tournamentId)}
             isTopTournament={section.isFirstHighlighted}
             onToggleRegistration={toggleRegistration}
           />

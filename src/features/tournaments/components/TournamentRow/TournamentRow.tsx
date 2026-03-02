@@ -1,4 +1,4 @@
-import { type ReactNode, memo, startTransition } from 'react';
+import { type ReactNode, memo, useState } from 'react';
 
 import type { Tournament } from '@/data';
 
@@ -27,9 +27,8 @@ import { RegistrationBadge } from '../RegistrationBadge';
 type TournamentRowProps = {
   tournament: Tournament;
   referenceDate: Date;
-  isRegistered: boolean;
   isTopTournament: boolean;
-  onToggleRegistration: (tournamentId: number) => void;
+  onToggleRegistration: (tournamentId: number) => boolean;
 };
 
 const Cell = ({
@@ -43,7 +42,7 @@ const Cell = ({
 const CardTitle = ({
   name,
   isRegistered,
-}: Pick<Tournament, 'name'> & Pick<TournamentRowProps, 'isRegistered'>) => (
+}: Pick<Tournament, 'name'> & { isRegistered: boolean }) => (
   <div className="relative min-w-0 flex-1">
     <span className="block truncate pr-12 text-sm font-bold leading-tight">
       {name}
@@ -103,22 +102,18 @@ export const TournamentRow = memo(
   ({
     tournament,
     referenceDate,
-    isRegistered,
     isTopTournament,
     onToggleRegistration,
   }: TournamentRowProps) => {
     const { triggerAnimation, AnimationOverlay } = useChipAnimation();
+    const [isRegistered, setIsRegistered] = useState(false);
 
     const handleClick = () => {
-      if (!isRegistered) {
+      const registered = onToggleRegistration(tournament.tournamentId);
+      setIsRegistered(registered);
+      if (registered) {
         triggerAnimation();
       }
-      // Defer registration to a non-urgent update so the chip animation
-      // renders immediately instead of waiting for the parent to reconcile
-      // all 2 600+ tournament rows.
-      startTransition(() => {
-        onToggleRegistration(tournament.tournamentId);
-      });
     };
 
     const countryName = FLAG_LABELS[tournament.flag];

@@ -6,7 +6,6 @@ import type { Tournament } from '@/data';
 import { TournamentRow } from './TournamentRow';
 
 const refDate = new Date('2023-09-18T00:00:00.000Z');
-const noop = vi.fn();
 
 const makeTournament = (overrides?: Partial<Tournament>): Tournament => ({
   tournamentId: 1,
@@ -24,25 +23,19 @@ const makeTournament = (overrides?: Partial<Tournament>): Tournament => ({
 
 const renderRow = (
   overrides?: Partial<Tournament> & {
-    isRegistered?: boolean;
     isTopTournament?: boolean;
-    onToggleRegistration?: (id: number) => void;
+    onToggleRegistration?: (id: number) => boolean;
   },
 ) => {
-  const {
-    isRegistered,
-    isTopTournament,
-    onToggleRegistration,
-    ...tournamentOverrides
-  } = overrides ?? {};
+  const { isTopTournament, onToggleRegistration, ...tournamentOverrides } =
+    overrides ?? {};
 
   return render(
     <TournamentRow
       tournament={makeTournament(tournamentOverrides)}
       referenceDate={refDate}
-      isRegistered={isRegistered ?? false}
       isTopTournament={isTopTournament ?? false}
-      onToggleRegistration={onToggleRegistration ?? noop}
+      onToggleRegistration={onToggleRegistration ?? vi.fn(() => true)}
     />,
   );
 };
@@ -74,18 +67,38 @@ describe('TournamentRow', () => {
     expect(screen.getByText('NLHE')).toBeInTheDocument();
   });
 
-  it('shows "IN" badge when registered', () => {
-    renderRow({ isRegistered: true });
+  it('shows "IN" badge after registering', () => {
+    renderRow({ onToggleRegistration: vi.fn(() => true) });
+
+    fireEvent.click(screen.getByRole('button'));
+
     expect(screen.getByText('IN')).toBeInTheDocument();
   });
 
-  it('does not show "IN" badge when not registered', () => {
-    renderRow({ isRegistered: false });
+  it('does not show "IN" badge before any click', () => {
+    renderRow();
+    expect(screen.queryByText('IN')).not.toBeInTheDocument();
+  });
+
+  it('removes "IN" badge after unregistering', () => {
+    let registered = false;
+    const toggle = vi.fn(() => {
+      registered = !registered;
+      return registered;
+    });
+    renderRow({ onToggleRegistration: toggle });
+
+    // Register
+    fireEvent.click(screen.getByRole('button'));
+    expect(screen.getByText('IN')).toBeInTheDocument();
+
+    // Unregister
+    fireEvent.click(screen.getByRole('button'));
     expect(screen.queryByText('IN')).not.toBeInTheDocument();
   });
 
   it('calls onToggleRegistration with tournament ID on click', () => {
-    const handler = vi.fn();
+    const handler = vi.fn(() => true);
     renderRow({ tournamentId: 42, onToggleRegistration: handler });
 
     fireEvent.click(screen.getByRole('button'));
@@ -94,7 +107,7 @@ describe('TournamentRow', () => {
   });
 
   it('has accessible label for registration action', () => {
-    renderRow({ isRegistered: false });
+    renderRow();
 
     expect(
       screen.getByRole('button', {
@@ -103,8 +116,10 @@ describe('TournamentRow', () => {
     ).toBeInTheDocument();
   });
 
-  it('switches accessible label when registered', () => {
-    renderRow({ isRegistered: true });
+  it('switches accessible label after registration', () => {
+    renderRow({ onToggleRegistration: vi.fn(() => true) });
+
+    fireEvent.click(screen.getByRole('button'));
 
     expect(
       screen.getByRole('button', {
@@ -114,7 +129,9 @@ describe('TournamentRow', () => {
   });
 
   it('announces registration status to screen readers', () => {
-    renderRow({ isRegistered: true });
+    renderRow({ onToggleRegistration: vi.fn(() => true) });
+
+    fireEvent.click(screen.getByRole('button'));
 
     expect(screen.getByRole('status')).toHaveTextContent('Inscrit');
   });
