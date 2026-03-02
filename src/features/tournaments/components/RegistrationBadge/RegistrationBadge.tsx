@@ -1,15 +1,9 @@
-import { motion } from 'framer-motion';
-
 import { assets } from '@/constants/assets';
 import { REGISTRATION_LABELS, SECTION_LABELS } from '@/constants';
 
 export const RegistrationBadge = () => (
-  <motion.div
-    className="flex items-center gap-1 rounded-full bg-wina-success pl-0.5 pr-2 text-sm font-bold text-wina-success-dark"
-    initial={{ scale: 0, opacity: 0 }}
-    animate={{ scale: 1, opacity: 1 }}
-    exit={{ scale: 0, opacity: 0 }}
-    transition={{ type: 'spring', stiffness: 500, damping: 25 }}
+  <div
+    className="flex items-center gap-1 rounded-full bg-wina-success pl-0.5 pr-2 text-sm font-bold text-wina-success-dark animate-[pop-in_0.2s_cubic-bezier(0.34,1.56,0.64,1)_both]"
     role="status"
     aria-label={REGISTRATION_LABELS.registered}
   >
@@ -17,5 +11,5 @@ export const RegistrationBadge = () => (
       <img src={assets.tick} alt="" className="size-4" />
     </div>
     <span>{SECTION_LABELS.registered}</span>
-  </motion.div>
+  </div>
 );

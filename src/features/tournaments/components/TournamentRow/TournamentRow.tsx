@@ -1,7 +1,5 @@
 import { type ReactNode, memo } from 'react';
 
-import { AnimatePresence } from 'framer-motion';
-
 import type { Tournament } from '@/data';
 
 import { assets } from '@/constants/assets';
@@ -51,7 +49,7 @@ const CardTitle = ({
       {name}
     </span>
     <div className="absolute right-0 top-1/2 -translate-y-1/2">
-      <AnimatePresence>{isRegistered && <RegistrationBadge />}</AnimatePresence>
+      {isRegistered && <RegistrationBadge />}
     </div>
   </div>
 );
