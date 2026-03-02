@@ -8,4 +8,3 @@ export const TopTournamentBanner = () => (
     <div role="cell">{SECTION_LABELS.topTournament}</div>
   </div>
 );
-

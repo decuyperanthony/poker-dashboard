@@ -1,1 +1,1 @@
-export { ColumnHeaders, GRID_COLS } from './ColumnHeaders';
+export { ColumnHeaders } from './ColumnHeaders';

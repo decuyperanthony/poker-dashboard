@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { COLUMN_HEADERS } from '@/constants';
 import { cn } from '@/lib/cn';
 
-export const GRID_COLS = 'grid grid-cols-[4.5rem_1fr_2.5rem_2.5rem_3.5rem_4.5rem]';
+import { TOURNAMENT_GRID_COLS } from '../../constants';
 
 const GridCell = ({
   className,
@@ -26,7 +26,7 @@ export const ColumnHeaders = () => (
   <div
     aria-hidden="true"
     className={cn(
-      GRID_COLS,
+      TOURNAMENT_GRID_COLS,
       'items-center rounded-md border-b border-border bg-background text-left',
     )}
   >
@@ -38,4 +38,3 @@ export const ColumnHeaders = () => (
     <GridCell className="pr-3 text-right">{COLUMN_HEADERS.prizepool}</GridCell>
   </div>
 );
-

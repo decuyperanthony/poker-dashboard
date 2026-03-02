@@ -38,6 +38,8 @@
 html,
 body {
   font-family: var(--font-archivo);
+  height: 100%;
+  overflow: hidden;
 }
 
 *:focus-visible {

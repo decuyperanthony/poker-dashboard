@@ -1,5 +1,5 @@
 export { ChipsAnimationOverlay } from './ChipsAnimation';
-export { ColumnHeaders, GRID_COLS } from './ColumnHeaders';
+export { ColumnHeaders } from './ColumnHeaders';
 export { FilterDrawer } from './FilterDrawer';
 export { FlagBadge } from './FlagBadge';
 export { HeroBanner } from './HeroBanner';

@@ -1,1 +1,5 @@
-export { formatCurrency, formatPlayers, formatTournamentDate } from './formatters';
+export {
+  formatCurrency,
+  formatPlayers,
+  formatTournamentDate,
+} from './formatters';

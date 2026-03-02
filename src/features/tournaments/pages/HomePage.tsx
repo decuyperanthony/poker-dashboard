@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui';
+import { Button, PageLayout } from '@/components/ui';
 import { FILTER_LABELS } from '@/constants';
 
 import { FilterDrawer } from '../components/FilterDrawer';
@@ -10,14 +10,16 @@ const HomePage = () => {
   const filter = useTripletFilter();
 
   return (
-    <div className="mx-auto max-w-105 space-y-3">
-      <HeroBanner />
-      <Button onClick={filter.open} aria-label={FILTER_LABELS.filterButton}>
-        {FILTER_LABELS.title}
-      </Button>
-      <TournamentList />
+    <>
+      <PageLayout className="space-y-3">
+        <HeroBanner />
+        <Button onClick={filter.open} aria-label={FILTER_LABELS.filterButton}>
+          {FILTER_LABELS.title}
+        </Button>
+        <TournamentList />
+      </PageLayout>
       <FilterDrawer filter={filter} />
-    </div>
+    </>
   );
 };
 
