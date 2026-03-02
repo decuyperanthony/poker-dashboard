@@ -266,7 +266,7 @@ const ReadmePage = () => (
       <SectionCard title="Tests">
         <div className="space-y-3">
           <Typography variant="body" color="muted">
-            69 tests couvrent les comportements critiques — algorithme,
+            65 tests couvrent les comportements critiques — algorithme,
             formatters, hooks, composants et intégration.
           </Typography>
 
