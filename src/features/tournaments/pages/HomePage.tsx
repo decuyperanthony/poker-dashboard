@@ -13,11 +13,17 @@ const HomePage = () => {
     <>
       <PageLayout className="space-y-3">
         <HeroBanner />
-        <Button onClick={filter.open} aria-label={FILTER_LABELS.filterButton}>
-          {FILTER_LABELS.title}
-        </Button>
         <TournamentList />
       </PageLayout>
+      <div className="pointer-events-none fixed inset-x-0 bottom-16 z-30 mx-auto flex max-w-105 justify-end px-3">
+        <Button
+          onClick={filter.open}
+          aria-label={FILTER_LABELS.filterButton}
+          className="pointer-events-auto ml-auto w-auto rounded-full px-5 py-3 shadow-lg"
+        >
+          {FILTER_LABELS.title}
+        </Button>
+      </div>
       <FilterDrawer filter={filter} />
     </>
   );
