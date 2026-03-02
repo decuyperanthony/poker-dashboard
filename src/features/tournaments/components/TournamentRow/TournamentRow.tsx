@@ -1,4 +1,4 @@
-import { type ReactNode, memo } from 'react';
+import { type ReactNode, memo, startTransition } from 'react';
 
 import type { Tournament } from '@/data';
 
@@ -113,7 +113,12 @@ export const TournamentRow = memo(
       if (!isRegistered) {
         triggerAnimation();
       }
-      onToggleRegistration(tournament.tournamentId);
+      // Defer registration to a non-urgent update so the chip animation
+      // renders immediately instead of waiting for the parent to reconcile
+      // all 2 600+ tournament rows.
+      startTransition(() => {
+        onToggleRegistration(tournament.tournamentId);
+      });
     };
 
     const countryName = FLAG_LABELS[tournament.flag];
