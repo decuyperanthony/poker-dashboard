@@ -4,4 +4,7 @@ export {
   formatPlayers,
   formatTournamentDate,
 } from './formatters';
-export { buildTournamentSections } from './group-tournaments';
+export {
+  buildTournamentSections,
+  type TournamentSection,
+} from './group-tournaments';

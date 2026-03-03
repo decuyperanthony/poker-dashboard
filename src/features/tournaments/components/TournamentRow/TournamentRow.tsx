@@ -125,7 +125,7 @@ export const TournamentRow = memo(
     const ariaLabel = `${actionLabel} — ${countryName}`;
 
     return (
-      <li className={cn('relative', isTopTournament && 'mt-6.5')}>
+      <div className={cn('relative', isTopTournament && 'mt-6.5')}>
         {isTopTournament && (
           <div className="absolute inset-x-0 -top-4.5 rounded-xl bg-wina-banner px-3 pb-5 pt-0.5 text-xs font-bold uppercase tracking-wider text-foreground">
             {SECTION_LABELS.topTournament}
@@ -156,7 +156,7 @@ export const TournamentRow = memo(
           {AnimationOverlay}
           <CardDetails tournament={tournament} referenceDate={referenceDate} />
         </button>
-      </li>
+      </div>
     );
   },
 );
