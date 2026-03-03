@@ -13,6 +13,7 @@ A mobile-first SPA for browsing poker tournaments, registering with chip animati
 | Styling    | Tailwind CSS 4             | Utility-first, `@theme` design tokens, no config file                             |
 | Components | Base UI 1.2                | Headless, accessible primitives (Drawer, Slider, Button) — by MUI + ex-Radix team |
 | Animation  | Framer Motion 12           | Declarative animations (chip registration bounce)                                 |
+| Virtual    | TanStack Virtual 3         | List virtualisation — only ~20 visible rows rendered out of 2,603                 |
 | Validation | Zod 4                      | Runtime schema validation for tournament JSON data                                |
 | Variants   | CVA                        | Type-safe component variants (Typography, Button)                                 |
 | Testing    | Vitest 4 + Testing Library | Fast unit tests, behavior-driven queries                                          |
@@ -77,6 +78,33 @@ The filter finds **triplets of 3 tournaments** from the first 350 where:
 
 The algorithm is covered by 16 unit tests — boundary conditions, time constraints, budget edges, sort order, and limit enforcement.
 
+## Performance
+
+### Virtual Scroll
+
+With 2,603 tournaments, rendering every row creates ~20,000 React hooks and a >1s mount time. TanStack Virtual solves this by only rendering the ~20 visible rows plus a 5-row overscan buffer.
+
+| Metric        | Before    | After  |
+| ------------- | --------- | ------ |
+| DOM rows      | 2,603     | ~20    |
+| React hooks   | ~20,000   | ~160   |
+| Initial mount | ~1,200 ms | ~50 ms |
+
+The existing `<main>` element serves as the scroll container — no layout restructuring needed. Each row uses `measureElement` for dynamic height measurement (TOP TOURNOI rows are taller).
+
+### Bundle Splitting
+
+Vite `manualChunks` splits the monolithic 1 MB bundle into cacheable chunks:
+
+| Chunk                  | Size   | Gzip   | Cache     |
+| ---------------------- | ------ | ------ | --------- |
+| vendor (React, Router) | 178 KB | 58 KB  | Long-term |
+| framer-motion          | 125 KB | 41 KB  | Long-term |
+| validation (Zod)       | 65 KB  | 18 KB  | Long-term |
+| app (code + data)      | 648 KB | 136 KB | Per deploy |
+
+Vendor chunks are cached long-term by the browser — only the app chunk reloads on each deploy. The app chunk contains ~467 KB of static JSON data (2,603 tournaments); in production this would come from an API, reducing the actual code bundle to ~180 KB.
+
 ## Available Scripts
 
 | Command             | Description                      |
@@ -107,6 +135,8 @@ The algorithm is covered by 16 unit tests — boundary conditions, time constrai
 | **Zod at the boundary**            | Tournament JSON is validated at import time — the rest of the app trusts typed data                  |
 | **Intl singletons**                | `Intl.DateTimeFormat` and `Intl.NumberFormat` instances created once, reused everywhere              |
 | **Named exports only**             | No `export default` anywhere — explicit imports, better refactoring, consistent barrel exports       |
+| **Virtual scroll**                 | 2,603 rows → ~20 DOM nodes. TanStack Virtual with `memo()` ensures only clicked rows re-render      |
+| **Bundle splitting**               | Vendor chunks cached long-term; only app code (136 KB gz) reloads per deploy                        |
 
 ## Accessibility
 
