@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 
 import { AnimatePresence } from 'framer-motion';
 
@@ -15,7 +15,7 @@ type UseChipAnimationReturn = {
 const useChipAnimation = (): UseChipAnimationReturn => {
   const [isAnimating, setIsAnimating] = useState(false);
 
-  const triggerAnimation = useCallback(() => {
+  const triggerAnimation = () => {
     if (isAnimating) return;
     setIsAnimating(true);
 
@@ -23,7 +23,7 @@ const useChipAnimation = (): UseChipAnimationReturn => {
     setTimeout(() => {
       setIsAnimating(false);
     }, CHIP_ANIMATION.totalDurationMs - CHIP_ANIMATION.fadeOut.durationMs);
-  }, [isAnimating]);
+  };
 
   const AnimationOverlay = (
     <AnimatePresence>
