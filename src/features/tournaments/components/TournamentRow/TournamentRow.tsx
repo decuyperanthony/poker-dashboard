@@ -127,7 +127,7 @@ export const TournamentRow = memo(
     return (
       <div className={cn('relative', isTopTournament && 'mt-6.5')}>
         {isTopTournament && (
-          <div className="absolute inset-x-0 -top-4.5 rounded-xl bg-wina-banner px-3 pb-5 pt-0.5 text-xs font-bold uppercase tracking-wider text-foreground">
+          <div className="absolute inset-x-0 -top-4.5 rounded-xl bg-brand-banner px-3 pb-5 pt-0.5 text-xs font-bold uppercase tracking-wider text-foreground">
             {SECTION_LABELS.topTournament}
           </div>
         )}
@@ -136,7 +136,7 @@ export const TournamentRow = memo(
           className={cn(
             TOURNAMENT_GRID_COLS,
             'relative w-full cursor-pointer rounded-xl bg-background pt-8 pb-1 text-left text-xs shadow-card',
-            isRegistered && 'ring-2 ring-wina-success',
+            isRegistered && 'ring-2 ring-brand-success',
           )}
           onClick={handleClick}
           aria-label={ariaLabel}

@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 
 import { AnimatePresence } from 'framer-motion';
 
@@ -15,14 +15,19 @@ type UseChipAnimationReturn = {
 const useChipAnimation = (): UseChipAnimationReturn => {
   const [isAnimating, setIsAnimating] = useState(false);
 
+  useEffect(() => {
+    if (!isAnimating) return;
+
+    const timeoutId = setTimeout(() => {
+      setIsAnimating(false);
+    }, CHIP_ANIMATION.totalDurationMs - CHIP_ANIMATION.fadeOut.durationMs);
+
+    return () => clearTimeout(timeoutId);
+  }, [isAnimating]);
+
   const triggerAnimation = () => {
     if (isAnimating) return;
     setIsAnimating(true);
-
-    // Schedule exit after show phase — AnimatePresence handles the exit anim
-    setTimeout(() => {
-      setIsAnimating(false);
-    }, CHIP_ANIMATION.totalDurationMs - CHIP_ANIMATION.fadeOut.durationMs);
   };
 
   const AnimationOverlay = (

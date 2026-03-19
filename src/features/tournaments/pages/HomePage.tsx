@@ -4,9 +4,11 @@ import { FILTER_LABELS } from '@/constants';
 import { FilterDrawer } from '../components/FilterDrawer';
 import { HeroBanner } from '../components/HeroBanner';
 import { TournamentList } from '../components/TournamentList';
+import { useTournamentSections } from '../hooks/use-tournament-sections';
 import { useTripletFilter } from '../hooks/use-triplet-filter';
 
 const HomePage = () => {
+  const { referenceDate } = useTournamentSections();
   const filter = useTripletFilter();
 
   return (
@@ -24,7 +26,7 @@ const HomePage = () => {
           {FILTER_LABELS.title}
         </Button>
       </div>
-      <FilterDrawer filter={filter} />
+      <FilterDrawer filter={filter} referenceDate={referenceDate} />
     </>
   );
 };

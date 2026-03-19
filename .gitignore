@@ -29,3 +29,16 @@ agents/
 # Task tracking (internal tooling)
 TASK.md
 SCRATCHPAD.md
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+service-account.json
+
+# Claude Code (internal tooling)
+CLAUDE.md
+.claude/

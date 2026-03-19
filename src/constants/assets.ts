@@ -2,7 +2,6 @@ import homeActive from '@/assets/tabbar/Home-Actif.svg';
 import homeInactive from '@/assets/tabbar/Home-Inactif.svg';
 import readmeActive from '@/assets/tabbar/Readme-Actif.svg';
 import readmeInactive from '@/assets/tabbar/Readme-Inactif.svg';
-import logo from '@/assets/logo.png';
 import tick from '@/assets/tick.svg';
 import hero from '@/assets/tournois.jpg';
 
@@ -23,7 +22,6 @@ import iconWi from '@/assets/icons/wi.png';
 import type { Flag, Icon } from '@/data';
 
 export const assets = {
-  logo,
   hero,
   tick,
   tabbar: {

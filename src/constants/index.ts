@@ -70,7 +70,6 @@ export const MAIN_CONTENT_ID = 'main-content';
 export const FILTER = {
   maxTournaments: 350,
   tripletSize: 3,
-  maxResults: 200,
   minTimeBetweenMs: 60 * 60 * 1000,
 } as const;
 
@@ -84,7 +83,7 @@ export const FILTER_LABELS = {
   results: (count: number) =>
     `${count} triplet${count > 1 ? 's' : ''} trouvé${count > 1 ? 's' : ''}`,
   noResults: 'Aucun triplet trouvé',
-  limitReached: (limit: number) => `${limit} premiers résultats affichés`,
+
   tripletTitle: (index: number) => `Triplet ${index + 1}`,
   totalBuyIn: 'Total buy-in',
   filterButton: 'Filtrer les tournois',

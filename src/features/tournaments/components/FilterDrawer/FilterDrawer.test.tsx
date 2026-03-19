@@ -21,8 +21,12 @@ const makeFilter = (overrides?: Partial<TripletFilter>): TripletFilter => ({
   ...overrides,
 });
 
+const referenceDate = new Date('2023-09-18T00:00:00.000Z');
+
 const renderDrawer = (overrides?: Partial<TripletFilter>) =>
-  render(<FilterDrawer filter={makeFilter(overrides)} />);
+  render(
+    <FilterDrawer filter={makeFilter(overrides)} referenceDate={referenceDate} />,
+  );
 
 describe('FilterDrawer', () => {
   it('renders the title when open', () => {
