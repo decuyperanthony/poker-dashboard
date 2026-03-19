@@ -1,5 +1,5 @@
 import { Button, PageLayout } from '@/components/ui';
-import { FILTER_LABELS } from '@/constants';
+import { useT } from '@/i18n';
 
 import { FilterDrawer } from '../components/FilterDrawer';
 import { HeroBanner } from '../components/HeroBanner';
@@ -8,6 +8,7 @@ import { useTournamentSections } from '../hooks/use-tournament-sections';
 import { useTripletFilter } from '../hooks/use-triplet-filter';
 
 const HomePage = () => {
+  const t = useT();
   const { referenceDate } = useTournamentSections();
   const filter = useTripletFilter();
 
@@ -20,10 +21,10 @@ const HomePage = () => {
       <div className="pointer-events-none fixed inset-x-0 bottom-16 z-30 mx-auto flex max-w-105 justify-end px-3">
         <Button
           onClick={filter.open}
-          aria-label={FILTER_LABELS.filterButton}
+          aria-label={t.filterLabels.filterButton}
           className="pointer-events-auto ml-auto w-auto rounded-full px-5 py-3 shadow-lg"
         >
-          {FILTER_LABELS.title}
+          {t.filterLabels.title}
         </Button>
       </div>
       <FilterDrawer filter={filter} referenceDate={referenceDate} />

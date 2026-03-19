@@ -2,7 +2,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
-import { FILTER_LABELS } from '@/constants';
+import { LocaleProvider } from '@/i18n';
+import { fr } from '@/i18n/locales';
 
 import type { TripletFilter } from '../../hooks/use-triplet-filter';
 
@@ -25,7 +26,9 @@ const referenceDate = new Date('2023-09-18T00:00:00.000Z');
 
 const renderDrawer = (overrides?: Partial<TripletFilter>) =>
   render(
-    <FilterDrawer filter={makeFilter(overrides)} referenceDate={referenceDate} />,
+    <LocaleProvider>
+      <FilterDrawer filter={makeFilter(overrides)} referenceDate={referenceDate} />
+    </LocaleProvider>,
   );
 
 describe('FilterDrawer', () => {
@@ -33,7 +36,7 @@ describe('FilterDrawer', () => {
     renderDrawer();
 
     expect(
-      screen.getByRole('heading', { name: FILTER_LABELS.title }),
+      screen.getByRole('heading', { name: fr.filterLabels.title }),
     ).toBeInTheDocument();
   });
 
@@ -41,10 +44,10 @@ describe('FilterDrawer', () => {
     renderDrawer();
 
     expect(
-      screen.getByRole('slider', { name: FILTER_LABELS.budgetMinThumb }),
+      screen.getByRole('slider', { name: fr.filterLabels.budgetMinThumb }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('slider', { name: FILTER_LABELS.budgetMaxThumb }),
+      screen.getByRole('slider', { name: fr.filterLabels.budgetMaxThumb }),
     ).toBeInTheDocument();
   });
 
@@ -52,10 +55,10 @@ describe('FilterDrawer', () => {
     renderDrawer();
 
     expect(
-      screen.getByRole('button', { name: FILTER_LABELS.search }),
+      screen.getByRole('button', { name: fr.filterLabels.search }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: FILTER_LABELS.reset }),
+      screen.getByRole('button', { name: fr.filterLabels.reset }),
     ).toBeInTheDocument();
   });
 
@@ -66,7 +69,7 @@ describe('FilterDrawer', () => {
     renderDrawer({ search });
 
     await user.click(
-      screen.getByRole('button', { name: FILTER_LABELS.search }),
+      screen.getByRole('button', { name: fr.filterLabels.search }),
     );
 
     expect(search).toHaveBeenCalledOnce();
@@ -78,7 +81,7 @@ describe('FilterDrawer', () => {
 
     renderDrawer({ reset });
 
-    await user.click(screen.getByRole('button', { name: FILTER_LABELS.reset }));
+    await user.click(screen.getByRole('button', { name: fr.filterLabels.reset }));
 
     expect(reset).toHaveBeenCalledOnce();
   });
@@ -86,7 +89,7 @@ describe('FilterDrawer', () => {
   it('shows empty state before search', () => {
     renderDrawer();
 
-    expect(screen.getByText(FILTER_LABELS.emptyState)).toBeInTheDocument();
+    expect(screen.getByText(fr.filterLabels.emptyState)).toBeInTheDocument();
   });
 
   it('shows results when provided', () => {
@@ -137,12 +140,12 @@ describe('FilterDrawer', () => {
 
     renderDrawer({ results });
 
-    expect(screen.getByText(FILTER_LABELS.results(1))).toBeInTheDocument();
+    expect(screen.getByText(fr.filterLabels.results(1))).toBeInTheDocument();
   });
 
   it('shows no results message when results is empty', () => {
     renderDrawer({ results: [] });
 
-    expect(screen.getByText(FILTER_LABELS.noResults)).toBeInTheDocument();
+    expect(screen.getByText(fr.filterLabels.noResults)).toBeInTheDocument();
   });
 });

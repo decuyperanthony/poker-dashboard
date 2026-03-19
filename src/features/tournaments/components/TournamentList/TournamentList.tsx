@@ -1,4 +1,4 @@
-import { SECTION_LABELS } from '@/constants';
+import { useT } from '@/i18n';
 
 import { useRegistration } from '../../hooks/use-registration';
 import { useTournamentSections } from '../../hooks/use-tournament-sections';
@@ -8,13 +8,14 @@ import { ColumnHeaders } from '../ColumnHeaders';
 import { TournamentRow } from '../TournamentRow';
 
 export const TournamentList = () => {
+  const t = useT();
   const { sections, referenceDate } = useTournamentSections();
   const { registeredIds, toggleRegistration } = useRegistration();
   const virtualizer = useVirtualTournamentList(sections);
 
   return (
     <section
-      aria-label={SECTION_LABELS.tournamentListCaption}
+      aria-label={t.sectionLabels.tournamentListCaption}
       className="space-y-2"
     >
       <ColumnHeaders />

@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import type { Tournament } from '@/data';
+import { LocaleProvider } from '@/i18n';
 
 import type { Triplet } from '../../utils';
 
@@ -43,6 +44,7 @@ describe('TripletCard', () => {
   it('renders tournament names', () => {
     render(
       <TripletCard triplet={makeTriplet()} index={0} referenceDate={refDate} />,
+      { wrapper: LocaleProvider },
     );
 
     expect(screen.getByText('ALPHA')).toBeInTheDocument();
@@ -57,6 +59,7 @@ describe('TripletCard', () => {
         index={0}
         referenceDate={refDate}
       />,
+      { wrapper: LocaleProvider },
     );
 
     expect(screen.getByText(/30/)).toBeInTheDocument();
@@ -65,6 +68,7 @@ describe('TripletCard', () => {
   it('renders 1-based index in heading', () => {
     render(
       <TripletCard triplet={makeTriplet()} index={4} referenceDate={refDate} />,
+      { wrapper: LocaleProvider },
     );
 
     expect(screen.getByText('Triplet 5')).toBeInTheDocument();

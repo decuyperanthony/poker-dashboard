@@ -2,7 +2,7 @@ import { DrawerPreview as Drawer } from '@base-ui/react/drawer';
 import { Slider } from '@base-ui/react/slider';
 
 import { Button, Typography } from '@/components/ui';
-import { FILTER_LABELS } from '@/constants';
+import { useT } from '@/i18n';
 
 import type { TripletFilter } from '../../hooks/use-triplet-filter';
 import { formatCurrency } from '../../utils';
@@ -22,6 +22,8 @@ const SliderThumb = ({ 'aria-label': ariaLabel }: { 'aria-label': string }) => (
 );
 
 export const FilterDrawer = ({ filter, referenceDate }: FilterDrawerProps) => {
+  const t = useT();
+
   return (
     <Drawer.Root
       open={filter.isOpen}
@@ -34,7 +36,7 @@ export const FilterDrawer = ({ filter, referenceDate }: FilterDrawerProps) => {
             <div className="mx-auto h-1 w-10 shrink-0 rounded-full bg-border" />
 
             <Drawer.Title className="shrink-0 text-base font-bold text-foreground">
-              {FILTER_LABELS.title}
+              {t.filterLabels.title}
             </Drawer.Title>
 
             <Slider.Root
@@ -55,23 +57,23 @@ export const FilterDrawer = ({ filter, referenceDate }: FilterDrawerProps) => {
               <Slider.Control className="relative flex h-5 items-center">
                 <Slider.Track className="h-1.5 w-full rounded-full bg-border">
                   <Slider.Indicator className="rounded-full bg-brand-accent" />
-                  <SliderThumb aria-label={FILTER_LABELS.budgetMinThumb} />
-                  <SliderThumb aria-label={FILTER_LABELS.budgetMaxThumb} />
+                  <SliderThumb aria-label={t.filterLabels.budgetMinThumb} />
+                  <SliderThumb aria-label={t.filterLabels.budgetMaxThumb} />
                 </Slider.Track>
               </Slider.Control>
             </Slider.Root>
 
             <div className="shrink-0 space-y-2 pt-2">
-              <Button onClick={filter.search}>{FILTER_LABELS.search}</Button>
+              <Button onClick={filter.search}>{t.filterLabels.search}</Button>
               <Button variant="ghost" onClick={filter.reset}>
-                {FILTER_LABELS.reset}
+                {t.filterLabels.reset}
               </Button>
             </div>
 
             <div className="min-h-0 flex-1 overflow-y-auto" aria-live="polite">
               {filter.results === null && (
                 <Typography color="muted" className="py-8 text-center">
-                  {FILTER_LABELS.emptyState}
+                  {t.filterLabels.emptyState}
                 </Typography>
               )}
 
@@ -81,14 +83,14 @@ export const FilterDrawer = ({ filter, referenceDate }: FilterDrawerProps) => {
                   color="muted"
                   className="py-8 text-center"
                 >
-                  {FILTER_LABELS.noResults}
+                  {t.filterLabels.noResults}
                 </Typography>
               )}
 
               {filter.results !== null && filter.results.length > 0 && (
                 <div className="space-y-3">
                   <Typography variant="label" color="muted">
-                    {FILTER_LABELS.results(filter.results.length)}
+                    {t.filterLabels.results(filter.results.length)}
                   </Typography>
 
                   {filter.results.map((triplet, i) => (
