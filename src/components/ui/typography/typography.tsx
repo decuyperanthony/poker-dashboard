@@ -17,7 +17,7 @@ const typographyVariants = cva('', {
     color: {
       foreground: 'text-foreground',
       muted: 'text-muted',
-      accent: 'text-wina-accent',
+      accent: 'text-brand-accent',
     },
   },
   defaultVariants: {

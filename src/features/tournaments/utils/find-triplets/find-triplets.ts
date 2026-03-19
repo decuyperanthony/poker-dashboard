@@ -7,10 +7,6 @@ export type Triplet = {
   totalBuyIn: number;
 };
 
-type FindTripletsOptions = {
-  limit?: number;
-};
-
 /**
  * Finds all valid tournament triplets within a budget range.
  *
@@ -23,15 +19,12 @@ type FindTripletsOptions = {
  * @param tournaments - Full tournament list (sliced to first 350 internally)
  * @param min - Minimum total buy-in (inclusive)
  * @param max - Maximum total buy-in (inclusive)
- * @param options - Optional limit on results (default 200)
  */
 export const findTriplets = (
   tournaments: Tournament[],
   min: number,
   max: number,
-  options: FindTripletsOptions = {},
 ): Triplet[] => {
-  const { limit = FILTER.maxResults } = options;
   const pool = tournaments.slice(0, FILTER.maxTournaments);
   const n = pool.length;
 
@@ -97,11 +90,6 @@ export const findTriplets = (
           tournaments: [pool[idxI], pool[idxJ], pool[idxK]],
           totalBuyIn: total,
         });
-
-        if (results.length >= limit) {
-          results.sort((a, b) => a.totalBuyIn - b.totalBuyIn);
-          return results;
-        }
       }
     }
   }

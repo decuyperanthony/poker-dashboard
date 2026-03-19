@@ -1,10 +1,8 @@
-import { useMemo } from 'react';
-
 import { DrawerPreview as Drawer } from '@base-ui/react/drawer';
 import { Slider } from '@base-ui/react/slider';
 
 import { Button, Typography } from '@/components/ui';
-import { FILTER, FILTER_LABELS } from '@/constants';
+import { FILTER_LABELS } from '@/constants';
 
 import type { TripletFilter } from '../../hooks/use-triplet-filter';
 import { formatCurrency } from '../../utils';
@@ -13,18 +11,17 @@ import { TripletCard } from '../TripletCard';
 
 type FilterDrawerProps = {
   filter: TripletFilter;
+  referenceDate: Date;
 };
 
 const SliderThumb = ({ 'aria-label': ariaLabel }: { 'aria-label': string }) => (
   <Slider.Thumb
     aria-label={ariaLabel}
-    className="size-5 rounded-full border-2 border-wina-accent bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wina-accent"
+    className="size-5 rounded-full border-2 border-brand-accent bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
   />
 );
 
-export const FilterDrawer = ({ filter }: FilterDrawerProps) => {
-  const referenceDate = useMemo(() => new Date(), []);
-
+export const FilterDrawer = ({ filter, referenceDate }: FilterDrawerProps) => {
   return (
     <Drawer.Root
       open={filter.isOpen}
@@ -57,7 +54,7 @@ export const FilterDrawer = ({ filter }: FilterDrawerProps) => {
 
               <Slider.Control className="relative flex h-5 items-center">
                 <Slider.Track className="h-1.5 w-full rounded-full bg-border">
-                  <Slider.Indicator className="rounded-full bg-wina-accent" />
+                  <Slider.Indicator className="rounded-full bg-brand-accent" />
                   <SliderThumb aria-label={FILTER_LABELS.budgetMinThumb} />
                   <SliderThumb aria-label={FILTER_LABELS.budgetMaxThumb} />
                 </Slider.Track>
@@ -93,12 +90,6 @@ export const FilterDrawer = ({ filter }: FilterDrawerProps) => {
                   <Typography variant="label" color="muted">
                     {FILTER_LABELS.results(filter.results.length)}
                   </Typography>
-
-                  {filter.results.length >= FILTER.maxResults && (
-                    <Typography variant="caption" color="muted">
-                      {FILTER_LABELS.limitReached(FILTER.maxResults)}
-                    </Typography>
-                  )}
 
                   {filter.results.map((triplet, i) => (
                     <TripletCard

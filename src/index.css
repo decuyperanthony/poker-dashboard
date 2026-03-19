@@ -20,11 +20,11 @@
   --color-overlay: rgba(0, 0, 0, 0.5);
 
   /* Brand */
-  --color-wina-accent: #aa0909;
-  --color-wina-banner: #ffbf00;
-  --color-wina-success: #33cc7f;
-  --color-wina-success-dark: #145233;
-  --color-wina-highlight: #fff8e1;
+  --color-brand-accent: #aa0909;
+  --color-brand-banner: #ffbf00;
+  --color-brand-success: #33cc7f;
+  --color-brand-success-dark: #145233;
+  --color-brand-highlight: #fff8e1;
 
   /* Shadows */
   --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.16);
@@ -43,7 +43,7 @@ body {
 }
 
 *:focus-visible {
-  outline: 2px solid var(--color-wina-accent);
+  outline: 2px solid var(--color-brand-accent);
   outline-offset: 2px;
   border-radius: 4px;
 }

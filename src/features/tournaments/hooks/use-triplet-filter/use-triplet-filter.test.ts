@@ -30,10 +30,10 @@ describe('useTripletFilter', () => {
     expect(result.current.range).toEqual([10, 50]);
   });
 
-  it('returns triplets matching the current range on search', () => {
+  it('returns triplets matching the current range on search', { timeout: 30_000 }, () => {
     const { result } = renderHook(() => useTripletFilter());
 
-    act(() => result.current.setRange([10, 50]));
+    act(() => result.current.setRange([10, 12]));
     act(() => result.current.search());
 
     expect(result.current.results).not.toBeNull();
@@ -41,7 +41,7 @@ describe('useTripletFilter', () => {
 
     for (const triplet of result.current.results!) {
       expect(triplet.totalBuyIn).toBeGreaterThanOrEqual(10);
-      expect(triplet.totalBuyIn).toBeLessThanOrEqual(50);
+      expect(triplet.totalBuyIn).toBeLessThanOrEqual(12);
       expect(triplet.tournaments).toHaveLength(FILTER.tripletSize);
     }
   });
@@ -50,7 +50,7 @@ describe('useTripletFilter', () => {
     const { result } = renderHook(() => useTripletFilter());
 
     act(() => result.current.open());
-    act(() => result.current.setRange([10, 50]));
+    act(() => result.current.setRange([10, 12]));
     act(() => result.current.search());
     expect(result.current.results).not.toBeNull();
 

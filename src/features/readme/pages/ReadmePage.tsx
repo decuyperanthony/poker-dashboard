@@ -190,7 +190,7 @@ const ReadmePage = () => (
             </li>
             <li>
               <strong className="text-foreground">Design tokens</strong> —
-              couleurs sémantiques via CSS variables Tailwind (wina-accent,
+              couleurs sémantiques via CSS variables Tailwind (brand-accent,
               muted, border)
             </li>
             <li>

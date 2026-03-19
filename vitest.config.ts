@@ -1,3 +1,5 @@
+import { fileURLToPath, URL } from 'node:url';
+
 import { defineConfig, mergeConfig } from 'vitest/config';
 import viteConfig from './vite.config';
 
@@ -7,7 +9,9 @@ export default mergeConfig(
     test: {
       environment: 'jsdom',
       globals: true,
-      setupFiles: './src/test/setup.ts',
+      setupFiles: [
+        fileURLToPath(new URL('./src/test/setup.ts', import.meta.url)),
+      ],
       include: ['src/**/*.test.{ts,tsx}'],
       passWithNoTests: true,
     },
