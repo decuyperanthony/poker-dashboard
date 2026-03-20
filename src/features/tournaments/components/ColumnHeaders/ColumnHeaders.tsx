@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { COLUMN_HEADERS } from '@/constants';
+import { useT } from '@/i18n';
 import { cn } from '@/lib/cn';
 
 import { TOURNAMENT_GRID_COLS } from '../../constants';
@@ -22,19 +22,23 @@ const GridCell = ({
   </div>
 );
 
-export const ColumnHeaders = () => (
-  <div
-    aria-hidden="true"
-    className={cn(
-      TOURNAMENT_GRID_COLS,
-      'items-center rounded-md border-b border-border bg-background text-left',
-    )}
-  >
-    <GridCell className="pl-3">{COLUMN_HEADERS.startDate}</GridCell>
-    <GridCell>{COLUMN_HEADERS.name}</GridCell>
-    <GridCell className="text-center">{COLUMN_HEADERS.limit}</GridCell>
-    <GridCell className="text-right">{COLUMN_HEADERS.nbPlayers}</GridCell>
-    <GridCell className="text-right">{COLUMN_HEADERS.buyIn}</GridCell>
-    <GridCell className="pr-3 text-right">{COLUMN_HEADERS.prizepool}</GridCell>
-  </div>
-);
+export const ColumnHeaders = () => {
+  const t = useT();
+
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        TOURNAMENT_GRID_COLS,
+        'items-center rounded-md border-b border-border bg-background text-left',
+      )}
+    >
+      <GridCell className="pl-3">{t.columnHeaders.startDate}</GridCell>
+      <GridCell>{t.columnHeaders.name}</GridCell>
+      <GridCell className="text-center">{t.columnHeaders.limit}</GridCell>
+      <GridCell className="text-right">{t.columnHeaders.nbPlayers}</GridCell>
+      <GridCell className="text-right">{t.columnHeaders.buyIn}</GridCell>
+      <GridCell className="pr-3 text-right">{t.columnHeaders.prizepool}</GridCell>
+    </div>
+  );
+};

@@ -1,4 +1,7 @@
-import { DATE_LABELS } from '@/constants';
+type DateLabels = {
+  today: string;
+  tomorrow: string;
+};
 
 const MS_PER_DAY = 86_400_000;
 
@@ -50,13 +53,14 @@ const calendarDayDiff = (date: Date, reference: Date): number => {
 export const formatTournamentDate = (
   isoDate: string,
   referenceDate: Date,
+  dateLabels: DateLabels,
 ): string => {
   const date = new Date(isoDate);
   const time = `${padTwo(date.getUTCHours())}:${padTwo(date.getUTCMinutes())}`;
   const diff = calendarDayDiff(date, referenceDate);
 
-  if (diff === 0) return `${DATE_LABELS.today} ${time}`;
-  if (diff === 1) return `${DATE_LABELS.tomorrow} ${time}`;
+  if (diff === 0) return `${dateLabels.today} ${time}`;
+  if (diff === 1) return `${dateLabels.tomorrow} ${time}`;
   if (diff >= 2 && diff <= 6) {
     return `${capitalize(weekdayFormatter.format(date))} ${time}`;
   }

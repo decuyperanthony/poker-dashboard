@@ -5,13 +5,7 @@ import { AnimatePresence } from 'framer-motion';
 import type { Tournament } from '@/data';
 
 import { assets } from '@/constants/assets';
-import {
-  FLAG_LABELS,
-  ICON_LABELS,
-  LIMIT_LABELS,
-  REGISTRATION_LABELS,
-  SECTION_LABELS,
-} from '@/constants';
+import { useT, type Translations } from '@/i18n';
 import { cn } from '@/lib/cn';
 
 import { TOURNAMENT_GRID_COLS } from '../../constants';
@@ -59,14 +53,16 @@ const CardTitle = ({
 const CardDetails = ({
   tournament,
   referenceDate,
+  t,
 }: {
   tournament: Tournament;
   referenceDate: Date;
+  t: Translations;
 }) => (
   <>
     <Cell className="pl-1.5 text-left">
       <span className="whitespace-nowrap font-semibold text-3xs text-foreground">
-        {formatTournamentDate(tournament.startDate, referenceDate)}
+        {formatTournamentDate(tournament.startDate, referenceDate, t.dateLabels)}
       </span>
     </Cell>
 
@@ -75,14 +71,14 @@ const CardDetails = ({
         <img
           key={icon}
           src={assets.icons[icon]}
-          alt={ICON_LABELS[icon]}
+          alt={t.iconLabels[icon]}
           className="size-2.5 rounded-xs"
         />
       ))}
     </Cell>
 
     <Cell className="text-center text-2xs">
-      <abbr title={LIMIT_LABELS[tournament.limit]} className="no-underline">
+      <abbr title={t.limitLabels[tournament.limit]} className="no-underline">
         {tournament.limit}
       </abbr>
     </Cell>
@@ -109,6 +105,7 @@ export const TournamentRow = memo(
     isTopTournament,
     onToggleRegistration,
   }: TournamentRowProps) => {
+    const t = useT();
     const { triggerAnimation, AnimationOverlay } = useChipAnimation();
 
     const handleClick = () => {
@@ -118,17 +115,17 @@ export const TournamentRow = memo(
       onToggleRegistration(tournament.tournamentId);
     };
 
-    const countryName = FLAG_LABELS[tournament.flag];
+    const countryName = t.flagLabels[tournament.flag];
     const actionLabel = isRegistered
-      ? REGISTRATION_LABELS.unregister(tournament.name)
-      : REGISTRATION_LABELS.register(tournament.name);
+      ? t.registrationLabels.unregister(tournament.name)
+      : t.registrationLabels.register(tournament.name);
     const ariaLabel = `${actionLabel} — ${countryName}`;
 
     return (
       <div className={cn('relative', isTopTournament && 'mt-6.5')}>
         {isTopTournament && (
           <div className="absolute inset-x-0 -top-4.5 rounded-xl bg-brand-banner px-3 pb-5 pt-0.5 text-xs font-bold uppercase tracking-wider text-foreground">
-            {SECTION_LABELS.topTournament}
+            {t.sectionLabels.topTournament}
           </div>
         )}
         <button
@@ -150,11 +147,11 @@ export const TournamentRow = memo(
           </div>
           <div className="sr-only">
             <span role="status" aria-live="polite">
-              {isRegistered ? REGISTRATION_LABELS.registered : ''}
+              {isRegistered ? t.registrationLabels.registered : ''}
             </span>
           </div>
           {AnimationOverlay}
-          <CardDetails tournament={tournament} referenceDate={referenceDate} />
+          <CardDetails tournament={tournament} referenceDate={referenceDate} t={t} />
         </button>
       </div>
     );

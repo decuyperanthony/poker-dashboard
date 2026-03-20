@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { Tournament } from '@/data';
+import { LocaleProvider } from '@/i18n';
 
 import { TournamentRow } from './TournamentRow';
 
@@ -37,13 +38,15 @@ const renderRow = (
   } = overrides ?? {};
 
   return render(
-    <TournamentRow
-      tournament={makeTournament(tournamentOverrides)}
-      referenceDate={refDate}
-      isRegistered={isRegistered ?? false}
-      isTopTournament={isTopTournament ?? false}
-      onToggleRegistration={onToggleRegistration ?? noop}
-    />,
+    <LocaleProvider>
+      <TournamentRow
+        tournament={makeTournament(tournamentOverrides)}
+        referenceDate={refDate}
+        isRegistered={isRegistered ?? false}
+        isTopTournament={isTopTournament ?? false}
+        onToggleRegistration={onToggleRegistration ?? noop}
+      />
+    </LocaleProvider>,
   );
 };
 
