@@ -10,6 +10,8 @@
 ![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
+[![Deploy](https://img.shields.io/badge/▲_deployed_on-Vercel-black?logo=vercel&logoColor=white)](https://pokerdash-app.vercel.app)
+
 ## Features
 
 - **2,600+ tournaments** --- Browse a full tournament catalog with flags, game types, buy-ins, and prize pools
