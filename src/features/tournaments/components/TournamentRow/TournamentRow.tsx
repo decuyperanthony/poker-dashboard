@@ -62,7 +62,11 @@ const CardDetails = ({
   <>
     <Cell className="pl-1.5 text-left">
       <span className="whitespace-nowrap font-semibold text-3xs text-foreground">
-        {formatTournamentDate(tournament.startDate, referenceDate, t.dateLabels)}
+        {formatTournamentDate(
+          tournament.startDate,
+          referenceDate,
+          t.dateLabels,
+        )}
       </span>
     </Cell>
 
@@ -151,7 +155,11 @@ export const TournamentRow = memo(
             </span>
           </div>
           {AnimationOverlay}
-          <CardDetails tournament={tournament} referenceDate={referenceDate} t={t} />
+          <CardDetails
+            tournament={tournament}
+            referenceDate={referenceDate}
+            t={t}
+          />
         </button>
       </div>
     );

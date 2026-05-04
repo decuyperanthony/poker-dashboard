@@ -41,7 +41,11 @@ export const TripletCard = ({
             </span>
             <span className="shrink-0 text-muted">
               {formatCurrency(tournament.buyIn)} ·{' '}
-              {formatTournamentDate(tournament.startDate, referenceDate, t.dateLabels)}
+              {formatTournamentDate(
+                tournament.startDate,
+                referenceDate,
+                t.dateLabels,
+              )}
             </span>
           </li>
         ))}

@@ -23,18 +23,18 @@
 
 ## Tech Stack
 
-| Layer | Technology | Why |
-|-------|-----------|-----|
-| Build | Vite 5 | Fast HMR, native ESM |
-| UI | React 18 + TypeScript 5 | Type-safe component model |
-| Styling | Tailwind CSS 4 | `@theme` design tokens, utility-first |
-| Components | Base UI 1.2 | Headless, accessible primitives (Drawer, Slider) |
-| Animation | Framer Motion 12 | Declarative chip-bounce and exit animations |
-| Virtual | TanStack Virtual 3 | List virtualization --- ~20 visible rows from 2,603 |
-| Validation | Zod 4 | Runtime schema validation for tournament data |
-| Variants | CVA | Type-safe component variants (Typography, Button) |
-| Testing | Vitest 4 + Testing Library | Behavior-driven, fast unit tests |
-| CI | GitHub Actions | 4 parallel jobs: tsc, lint, test, build |
+| Layer      | Technology                 | Why                                                 |
+| ---------- | -------------------------- | --------------------------------------------------- |
+| Build      | Vite 5                     | Fast HMR, native ESM                                |
+| UI         | React 18 + TypeScript 5    | Type-safe component model                           |
+| Styling    | Tailwind CSS 4             | `@theme` design tokens, utility-first               |
+| Components | Base UI 1.2                | Headless, accessible primitives (Drawer, Slider)    |
+| Animation  | Framer Motion 12           | Declarative chip-bounce and exit animations         |
+| Virtual    | TanStack Virtual 3         | List virtualization --- ~20 visible rows from 2,603 |
+| Validation | Zod 4                      | Runtime schema validation for tournament data       |
+| Variants   | CVA                        | Type-safe component variants (Typography, Button)   |
+| Testing    | Vitest 4 + Testing Library | Behavior-driven, fast unit tests                    |
+| CI         | GitHub Actions             | 4 parallel jobs: tsc, lint, test, build             |
 
 ## Getting Started
 
@@ -94,53 +94,53 @@ Real-world execution: **<10ms** for 350 tournaments. Covered by 16 unit tests (b
 
 With 2,603 tournaments, rendering every row creates ~20,000 React hooks and a >1s mount. TanStack Virtual renders only the ~20 visible rows plus a 5-row overscan buffer.
 
-| Metric | Before | After |
-|--------|--------|-------|
-| DOM rows | 2,603 | ~20 |
-| React hooks | ~20,000 | ~160 |
+| Metric        | Before   | After |
+| ------------- | -------- | ----- |
+| DOM rows      | 2,603    | ~20   |
+| React hooks   | ~20,000  | ~160  |
 | Initial mount | ~1,200ms | ~50ms |
 
 ### Bundle Splitting
 
 Vite `manualChunks` splits the monolithic 1 MB bundle into cacheable chunks:
 
-| Chunk | Size | Gzip |
-|-------|------|------|
-| vendor (React, Router) | 178 KB | 58 KB |
-| framer-motion | 125 KB | 41 KB |
-| validation (Zod) | 65 KB | 18 KB |
-| app (code + data) | 648 KB | 136 KB |
+| Chunk                  | Size   | Gzip   |
+| ---------------------- | ------ | ------ |
+| vendor (React, Router) | 178 KB | 58 KB  |
+| framer-motion          | 125 KB | 41 KB  |
+| validation (Zod)       | 65 KB  | 18 KB  |
+| app (code + data)      | 648 KB | 136 KB |
 
 > The app chunk includes ~467 KB of static JSON (2,603 tournaments). In production, this data would come from an API, reducing the code bundle to ~180 KB gzipped.
 
 ## Scripts
 
-| Command | Description |
-|---------|-------------|
-| `pnpm dev` | Dev server with HMR |
-| `pnpm build` | Type-check + production build |
-| `pnpm preview` | Preview production build |
-| `pnpm test` | Vitest watch mode |
-| `pnpm test:run` | Vitest single run (CI) |
-| `pnpm lint` | ESLint check |
-| `pnpm lint:fix` | ESLint auto-fix |
-| `pnpm format` | Prettier format |
-| `pnpm format:check` | Prettier check |
-| `pnpm type-check` | TypeScript check |
+| Command             | Description                   |
+| ------------------- | ----------------------------- |
+| `pnpm dev`          | Dev server with HMR           |
+| `pnpm build`        | Type-check + production build |
+| `pnpm preview`      | Preview production build      |
+| `pnpm test`         | Vitest watch mode             |
+| `pnpm test:run`     | Vitest single run (CI)        |
+| `pnpm lint`         | ESLint check                  |
+| `pnpm lint:fix`     | ESLint auto-fix               |
+| `pnpm format`       | Prettier format               |
+| `pnpm format:check` | Prettier check                |
+| `pnpm type-check`   | TypeScript check              |
 
 ## Design Decisions
 
-| Decision | Rationale |
-|----------|-----------|
-| **Mobile-first** | Target: iPhone 12 Pro. Portrait-first, touch-optimized (44x44px) |
-| **Base UI** | Stable v1.0, truly unstyled, built-in a11y --- pairs with Tailwind |
-| **Tailwind CSS 4** | Native `@theme` for design tokens, no config file |
-| **Semantic tokens** | Role-based (`brand-accent`, `muted`) not color-based (`red`, `gray`) |
-| **CVA Typography** | 7 variants x 3 colors with polymorphic `as` prop |
-| **Zod at boundary** | JSON validated at import --- rest of app trusts typed data |
-| **Named exports** | No `export default` --- explicit imports, consistent barrels |
-| **Virtual scroll** | 2,603 rows -> ~20 DOM nodes with TanStack Virtual |
-| **Bundle splitting** | Vendor chunks cached long-term, only app code reloads |
+| Decision             | Rationale                                                            |
+| -------------------- | -------------------------------------------------------------------- |
+| **Mobile-first**     | Target: iPhone 12 Pro. Portrait-first, touch-optimized (44x44px)     |
+| **Base UI**          | Stable v1.0, truly unstyled, built-in a11y --- pairs with Tailwind   |
+| **Tailwind CSS 4**   | Native `@theme` for design tokens, no config file                    |
+| **Semantic tokens**  | Role-based (`brand-accent`, `muted`) not color-based (`red`, `gray`) |
+| **CVA Typography**   | 7 variants x 3 colors with polymorphic `as` prop                     |
+| **Zod at boundary**  | JSON validated at import --- rest of app trusts typed data           |
+| **Named exports**    | No `export default` --- explicit imports, consistent barrels         |
+| **Virtual scroll**   | 2,603 rows -> ~20 DOM nodes with TanStack Virtual                    |
+| **Bundle splitting** | Vendor chunks cached long-term, only app code reloads                |
 
 ## Accessibility
 

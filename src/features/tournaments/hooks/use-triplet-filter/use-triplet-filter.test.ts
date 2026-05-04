@@ -30,21 +30,25 @@ describe('useTripletFilter', () => {
     expect(result.current.range).toEqual([10, 50]);
   });
 
-  it('returns triplets matching the current range on search', { timeout: 30_000 }, () => {
-    const { result } = renderHook(() => useTripletFilter());
+  it(
+    'returns triplets matching the current range on search',
+    { timeout: 30_000 },
+    () => {
+      const { result } = renderHook(() => useTripletFilter());
 
-    act(() => result.current.setRange([10, 12]));
-    act(() => result.current.search());
+      act(() => result.current.setRange([10, 12]));
+      act(() => result.current.search());
 
-    expect(result.current.results).not.toBeNull();
-    expect(result.current.results!.length).toBeGreaterThan(0);
+      expect(result.current.results).not.toBeNull();
+      expect(result.current.results!.length).toBeGreaterThan(0);
 
-    for (const triplet of result.current.results!) {
-      expect(triplet.totalBuyIn).toBeGreaterThanOrEqual(10);
-      expect(triplet.totalBuyIn).toBeLessThanOrEqual(12);
-      expect(triplet.tournaments).toHaveLength(FILTER.tripletSize);
-    }
-  });
+      for (const triplet of result.current.results!) {
+        expect(triplet.totalBuyIn).toBeGreaterThanOrEqual(10);
+        expect(triplet.totalBuyIn).toBeLessThanOrEqual(12);
+        expect(triplet.tournaments).toHaveLength(FILTER.tripletSize);
+      }
+    },
+  );
 
   it('resets range and results but keeps drawer open', () => {
     const { result } = renderHook(() => useTripletFilter());

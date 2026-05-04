@@ -18,8 +18,17 @@ const createScrollContainer = () => {
   el.id = MAIN_CONTENT_ID;
   Object.defineProperty(el, 'offsetHeight', { value: 800, configurable: true });
   Object.defineProperty(el, 'clientHeight', { value: 800, configurable: true });
-  el.getBoundingClientRect = () =>
-    ({ top: 0, left: 0, bottom: 800, right: 400, width: 400, height: 800, x: 0, y: 0, toJSON: () => ({}) });
+  el.getBoundingClientRect = () => ({
+    top: 0,
+    left: 0,
+    bottom: 800,
+    right: 400,
+    width: 400,
+    height: 800,
+    x: 0,
+    y: 0,
+    toJSON: () => ({}),
+  });
   document.body.appendChild(el);
   return el;
 };

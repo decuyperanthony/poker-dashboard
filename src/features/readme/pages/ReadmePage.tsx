@@ -221,8 +221,8 @@ const ReadmePage = () => (
               Virtual scroll (TanStack Virtual)
             </Typography>
             <Typography variant="body" color="muted">
-              Seules les ~20 lignes visibles + 5 d'overscan sont rendues dans
-              le DOM. Le conteneur scroll existant{' '}
+              Seules les ~20 lignes visibles + 5 d'overscan sont rendues dans le
+              DOM. Le conteneur scroll existant{' '}
               <code className="text-xs">{'<main>'}</code> sert de viewport — pas
               de restructuration du layout.
             </Typography>

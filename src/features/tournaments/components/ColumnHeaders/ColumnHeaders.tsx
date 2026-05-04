@@ -38,7 +38,9 @@ export const ColumnHeaders = () => {
       <GridCell className="text-center">{t.columnHeaders.limit}</GridCell>
       <GridCell className="text-right">{t.columnHeaders.nbPlayers}</GridCell>
       <GridCell className="text-right">{t.columnHeaders.buyIn}</GridCell>
-      <GridCell className="pr-3 text-right">{t.columnHeaders.prizepool}</GridCell>
+      <GridCell className="pr-3 text-right">
+        {t.columnHeaders.prizepool}
+      </GridCell>
     </div>
   );
 };

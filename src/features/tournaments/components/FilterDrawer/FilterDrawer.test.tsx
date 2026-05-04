@@ -27,7 +27,10 @@ const referenceDate = new Date('2023-09-18T00:00:00.000Z');
 const renderDrawer = (overrides?: Partial<TripletFilter>) =>
   render(
     <LocaleProvider>
-      <FilterDrawer filter={makeFilter(overrides)} referenceDate={referenceDate} />
+      <FilterDrawer
+        filter={makeFilter(overrides)}
+        referenceDate={referenceDate}
+      />
     </LocaleProvider>,
   );
 
@@ -81,7 +84,9 @@ describe('FilterDrawer', () => {
 
     renderDrawer({ reset });
 
-    await user.click(screen.getByRole('button', { name: fr.filterLabels.reset }));
+    await user.click(
+      screen.getByRole('button', { name: fr.filterLabels.reset }),
+    );
 
     expect(reset).toHaveBeenCalledOnce();
   });

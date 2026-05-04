@@ -8,4 +8,7 @@ global.ResizeObserver = class ResizeObserver {
 };
 
 // Force French locale for i18n context in tests (jsdom defaults to 'en')
-Object.defineProperty(navigator, 'language', { value: 'fr-FR', writable: true });
+Object.defineProperty(navigator, 'language', {
+  value: 'fr-FR',
+  writable: true,
+});

@@ -55,8 +55,7 @@ export const en: Translations = {
     emptyState: 'Adjust budget then search',
     search: 'Search',
     reset: 'Reset',
-    results: (count: number) =>
-      `${count} triplet${count > 1 ? 's' : ''} found`,
+    results: (count: number) => `${count} triplet${count > 1 ? 's' : ''} found`,
     noResults: 'No triplets found',
     tripletTitle: (index: number) => `Triplet ${index + 1}`,
     totalBuyIn: 'Total buy-in',

@@ -359,26 +359,30 @@ describe('findTriplets', () => {
       }
     });
 
-    it('ensures time constraints hold on real data results', { timeout: 30_000 }, () => {
-      const results = findTriplets(tournaments, 10, 12);
-      const ONE_HOUR_MS = 60 * 60 * 1000;
+    it(
+      'ensures time constraints hold on real data results',
+      { timeout: 30_000 },
+      () => {
+        const results = findTriplets(tournaments, 10, 12);
+        const ONE_HOUR_MS = 60 * 60 * 1000;
 
-      for (const triplet of results) {
-        const times = triplet.tournaments.map((t) =>
-          new Date(t.startDate).getTime(),
-        );
+        for (const triplet of results) {
+          const times = triplet.tournaments.map((t) =>
+            new Date(t.startDate).getTime(),
+          );
 
-        // Check all 3 pairs
-        expect(Math.abs(times[0] - times[1])).toBeGreaterThanOrEqual(
-          ONE_HOUR_MS,
-        );
-        expect(Math.abs(times[0] - times[2])).toBeGreaterThanOrEqual(
-          ONE_HOUR_MS,
-        );
-        expect(Math.abs(times[1] - times[2])).toBeGreaterThanOrEqual(
-          ONE_HOUR_MS,
-        );
-      }
-    });
+          // Check all 3 pairs
+          expect(Math.abs(times[0] - times[1])).toBeGreaterThanOrEqual(
+            ONE_HOUR_MS,
+          );
+          expect(Math.abs(times[0] - times[2])).toBeGreaterThanOrEqual(
+            ONE_HOUR_MS,
+          );
+          expect(Math.abs(times[1] - times[2])).toBeGreaterThanOrEqual(
+            ONE_HOUR_MS,
+          );
+        }
+      },
+    );
   });
 });
