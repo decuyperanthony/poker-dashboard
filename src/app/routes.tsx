@@ -8,6 +8,10 @@ const LazyReadmePage = lazy(() =>
   import('@/features/readme').then((m) => ({ default: m.ReadmePage })),
 );
 
+const LazyProfilePage = lazy(() =>
+  import('@/features/profile').then((m) => ({ default: m.ProfilePage })),
+);
+
 type AppRoute = {
   path: string;
   label: string;
@@ -32,6 +36,17 @@ export const routes = [
     element: (
       <Suspense fallback={null}>
         <LazyReadmePage />
+      </Suspense>
+    ),
+  },
+  {
+    path: ROUTES.profile,
+    label: TAB_LABELS.profile,
+    iconActive: assets.tabbar.profileActive,
+    iconInactive: assets.tabbar.profileInactive,
+    element: (
+      <Suspense fallback={null}>
+        <LazyProfilePage />
       </Suspense>
     ),
   },

@@ -14,6 +14,7 @@ export type Translations = {
   tabLabels: {
     home: string;
     readme: string;
+    profile: string;
   };
   sectionLabels: {
     topTournament: string;
@@ -47,5 +48,16 @@ export type Translations = {
   };
   a11y: {
     skipToContent: string;
+  };
+  profileLabels: {
+    title: string;
+    username: string;
+    email: string;
+    memberSince: string;
+    statistics: string;
+    tournamentsPlayed: string;
+    totalWinnings: string;
+    registered: string;
+    winRate: string;
   };
 };

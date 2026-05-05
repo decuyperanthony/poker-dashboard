@@ -12,6 +12,7 @@ export const en: Translations = {
   tabLabels: {
     home: 'Home',
     readme: 'Readme',
+    profile: 'Profile',
   },
   sectionLabels: {
     topTournament: 'TOP TOURNAMENT',
@@ -64,5 +65,16 @@ export const en: Translations = {
   },
   a11y: {
     skipToContent: 'Skip to content',
+  },
+  profileLabels: {
+    title: 'Profile',
+    username: 'Username',
+    email: 'Email',
+    memberSince: 'Member since',
+    statistics: 'Statistics',
+    tournamentsPlayed: 'Tournaments',
+    totalWinnings: 'Winnings',
+    registered: 'Registered',
+    winRate: 'Win rate',
   },
 };

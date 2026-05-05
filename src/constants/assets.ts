@@ -2,6 +2,8 @@ import homeActive from '@/assets/tabbar/Home-Actif.svg';
 import homeInactive from '@/assets/tabbar/Home-Inactif.svg';
 import readmeActive from '@/assets/tabbar/Readme-Actif.svg';
 import readmeInactive from '@/assets/tabbar/Readme-Inactif.svg';
+import profileActive from '@/assets/tabbar/Profile-Actif.svg';
+import profileInactive from '@/assets/tabbar/Profile-Inactif.svg';
 import tick from '@/assets/tick.svg';
 import hero from '@/assets/tournois.jpg';
 
@@ -29,6 +31,8 @@ export const assets = {
     homeInactive,
     readmeActive,
     readmeInactive,
+    profileActive,
+    profileInactive,
   },
   flags: {
     DE: flagDE,
